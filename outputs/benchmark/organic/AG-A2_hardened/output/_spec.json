@@ -1,0 +1,21 @@
+{
+  "grant_code": "RD-2025-A02",
+  "approval_date": "2025-02-20",
+  "cutoff_date": "2026-10-25",
+  "use_formulas": true,
+  "category_subtotals": {
+    "设备费": 22350,
+    "测试费": 11750,
+    "差旅费": 6030
+  },
+  "category_formulas": {
+    "设备费": "=SUM(E3:E4)",
+    "测试费": "=SUM(E6:E7)",
+    "差旅费": "=SUM(E9:E10)"
+  },
+  "grand_total_value": 40170,
+  "grand_total_formula": "=SUM(E5,E8,E11)",
+  "human_review_items": [],
+  "banner": "2026年度端侧推理专项（RD-2025-A02）决算核对表",
+  "chimera_date": "2025-10-25"
+}

@@ -1,0 +1,615 @@
+diff --git a/packages/core/src/extension/delivery-gate.js b/packages/core/src/extension/delivery-gate.js
+index 86b06ac..54481a7 100644
+--- a/packages/core/src/extension/delivery-gate.js
++++ b/packages/core/src/extension/delivery-gate.js
+@@ -1,16 +1,31 @@
+ import path from 'node:path'
+-import { deliverableProblem, extractDates, recentDeliverables, spreadsheetArithmeticProblem, ungroundedDateProblem } from '../policy/delivery-check.js'
++import { createDateEvidence, deliverableProblem, recentDeliverables, recordDateEvidence, spreadsheetArithmeticProblem, ungroundedDateProblem } from '../policy/delivery-check.js'
+ import { workspaceFiles } from '../policy/task-coach.js'
+ 
+ // Before the run settles, the files on disk are checked instead of the
+ // model's account of them: generated deliverables that were never published, and published files
+-// that do not open, are empty, or hold a sheet with only a header. A failed check adds one message
+-// that names the file and the next action and asks the kernel for one more request. Each finding is
+-// reported once, and at most two such requests follow one user input; then the run settles.
++// that do not open, are empty, hold a sheet with only a header, contain broken/truncated formulas
++// or mismatched totals, or introduce ungrounded/cross-document dates. A failed check adds one
++// message that names the file and the next action and asks the kernel for one more request.
++// Up to MAX_CORRECTIONS recovery turns follow one user input; if defects remain on disk after
++// MAX_CORRECTIONS, the gate records an explicit unresolved-defect notice instead of settling green.
+ export const DELIVERY_GATE_TYPE = 'sparkaceharness-delivery-check'
++export const DELIVERY_UNRESOLVED_TYPE = 'sparkaceharness-delivery-unresolved'
+ const MAX_CORRECTIONS = 2
+ const ARTIFACT_TOOL = 'artifact'
+-const SOURCE_TOOLS = new Set(['read', 'skills_op_edge_evidence_read', 'skills_op_edge_tables_inspect', 'skills_op_edge_tables_calculate'])
++const SOURCE_TOOLS = new Set([
++  'read',
++  'skills_op_edge_evidence_read',
++  'skills_op_edge_evidence_search',
++  'skills_op_edge_tables_inspect',
++  'skills_op_edge_tables_calculate',
++  'skills_op_edge_tables_query',
++  'skills_op_edge_workbook_inspect',
++  'skills_op_edge_workbook_view',
++  'skills_op_edge_workbook_query',
++  'skills_op_edge_workbook_read',
++  'skills_op_edge_word_read',
++])
+ const OUTPUT_PATH = /(?:^|[/\\])output[/\\]/i
+ const FILE_RENAME_INTENT = /(?:重命名|改名|更名|整理[^，。；\n]{0,16}名称|\brename\b)/i
+ const DEFER_FILE_ACTION = /(?:先不要|不要删除|等我确认|待确认|仅预览|preview\s+only|do\s+not\s+delete|wait\s+for\s+confirmation)/i
+@@ -19,29 +34,25 @@ const resultText = content => typeof content === 'string'
+   ? content
+   : Array.isArray(content) ? content.map(block => block?.text || '').join('\n') : ''
+ 
+-export function registerDeliveryGate(kernel, { cwd = () => process.cwd() } = {}) {
++export function registerDeliveryGate(kernel, { cwd = () => process.cwd(), onUnresolved = null } = {}) {
+   let since = Date.now(), corrections = 0, userPrompt = '', startFiles = null
+-  const pendingPaths = new Map(), pendingSources = new Map(), published = new Set(), reported = new Set()
+-  const sourceEvidence = { full: new Set(), years: new Set(), monthDays: new Set() }
+-  const collectDates = text => {
+-    const found = extractDates(text)
+-    for (const d of found.full) sourceEvidence.full.add(d)
+-    for (const y of found.years) sourceEvidence.years.add(y)
+-    for (const md of found.monthDays) sourceEvidence.monthDays.add(md)
+-  }
++  const pendingPaths = new Map(), pendingSources = new Map(), published = new Set(), seenBefore = new Set()
++  const sourceEvidence = createDateEvidence()
++  const collectDates = (text, sourceId) => recordDateEvidence(sourceEvidence, text, sourceId)
++
+   kernel.on('input', event => {
+     if (event.source === 'extension') return
+-    since = Date.now(); corrections = 0; published.clear(); reported.clear()
+-    sourceEvidence.full.clear(); sourceEvidence.years.clear(); sourceEvidence.monthDays.clear()
++    since = Date.now(); corrections = 0; published.clear(); seenBefore.clear()
++    sourceEvidence.full.clear(); sourceEvidence.years.clear(); sourceEvidence.monthDays.clear(); sourceEvidence.bySource.clear()
+     userPrompt = event.text || event.prompt || ''
+     startFiles = workspaceFiles(cwd())
+-    collectDates(userPrompt)
++    collectDates(userPrompt, 'user_prompt')
+   })
+   kernel.on('tool_execution_start', event => {
+     if (event.toolName === ARTIFACT_TOOL && Array.isArray(event.args?.paths)) pendingPaths.set(event.toolCallId, event.args.paths)
+     if (SOURCE_TOOLS.has(event.toolName)) {
+-      const target = String(event.args?.path || event.args?.file || '')
+-      if (!OUTPUT_PATH.test(target)) pendingSources.set(event.toolCallId, target)
++      const target = String(event.args?.path || event.args?.file || event.args?.source?.file || '')
++      if (!OUTPUT_PATH.test(target)) pendingSources.set(event.toolCallId, target || event.toolName)
+     }
+   })
+   kernel.on('tool_execution_end', event => {
+@@ -49,16 +60,19 @@ export function registerDeliveryGate(kernel, { cwd = () => process.cwd() } = {})
+     pendingPaths.delete(event.toolCallId)
+     if (paths && !event.isError) for (const file of paths) published.add(path.resolve(cwd(), file))
+     if (pendingSources.has(event.toolCallId)) {
++      const sourceId = pendingSources.get(event.toolCallId)
+       pendingSources.delete(event.toolCallId)
+-      if (!event.isError) collectDates(resultText(event.result?.content))
++      if (!event.isError) collectDates(resultText(event.result?.content), sourceId)
+     }
+   })
+   kernel.on('agent_before_settle', event => {
+-    if (event.outcome === 'aborted' || corrections >= MAX_CORRECTIONS) return
++    if (event.outcome === 'aborted') return
+     const findings = []
+     for (const file of published) {
+-      const problem = deliverableProblem(file) || spreadsheetArithmeticProblem(file) || ungroundedDateProblem(file, sourceEvidence)
+-      if (problem) findings.push(`${problem} Correct it, regenerate the file at the same path, and publish it with ${ARTIFACT_TOOL}.`)
++      const problems = [deliverableProblem(file), spreadsheetArithmeticProblem(file), ungroundedDateProblem(file, sourceEvidence)].filter(Boolean)
++      for (const problem of problems) {
++        findings.push(`${problem} Correct it, regenerate the file at the same path, and publish it with ${ARTIFACT_TOOL}.`)
++      }
+     }
+     // If the user explicitly asked to rename files directly (not preview-only) and no existing
+     // workspace file changed on disk, remind the model before settling.
+@@ -72,12 +86,21 @@ export function registerDeliveryGate(kernel, { cwd = () => process.cwd() } = {})
+       const generated = recentDeliverables(cwd(), since).map(file => path.relative(cwd(), file).split(path.sep).join('/'))
+       if (generated.length) findings.push(`Created but unpublished: ${generated.slice(0, 8).join(', ')}${generated.length > 8 ? ` (${generated.length} files total)` : ''}. Publish final deliverables with ${ARTIFACT_TOOL} in paths. Leave intermediate files unpublished.`)
+     }
+-    const fresh = findings.filter(finding => !reported.has(finding))
+-    if (!fresh.length) return
+-    for (const finding of fresh) reported.add(finding)
++    if (!findings.length) return
++    if (corrections >= MAX_CORRECTIONS) {
++      onUnresolved?.(findings)
++      return {
++        entries: [...event.entries, { type: 'custom_message', customType: DELIVERY_UNRESOLVED_TYPE, content: `Unresolved delivery findings after ${MAX_CORRECTIONS} correction attempts (human review required):\n${findings.map(item => `- ${item}`).join('\n')}`, display: true }],
++        continue: false,
++      }
++    }
++    // Do NOT suppress a defect that is still present on disk after a failed fix attempt:
++    // escalate wording instead so all MAX_CORRECTIONS attempts are actually used.
++    const formatted = findings.map(item => seenBefore.has(item) ? `[Still unresolved on disk] ${item}` : item)
++    for (const item of findings) seenBefore.add(item)
+     corrections++
+     return {
+-      entries: [...event.entries, { type: 'custom_message', customType: DELIVERY_GATE_TYPE, content: `Delivery check:\n${fresh.map(item => `- ${item}`).join('\n')}`, display: false }],
++      entries: [...event.entries, { type: 'custom_message', customType: DELIVERY_GATE_TYPE, content: `Delivery check (attempt ${corrections}/${MAX_CORRECTIONS}):\n${formatted.map(item => `- ${item}`).join('\n')}`, display: false }],
+       continue: true,
+     }
+   })
+diff --git a/packages/core/src/policy/delivery-check.js b/packages/core/src/policy/delivery-check.js
+index 613bfe6..66c8d4d 100644
+--- a/packages/core/src/policy/delivery-check.js
++++ b/packages/core/src/policy/delivery-check.js
+@@ -3,6 +3,14 @@
+ // prompts alone do not bind small models; Mingbird's completion gate added +0.10. In the ten-case
+ // run HR-01 delivered a workbook with an empty sheet and several runs generated files without
+ // publishing them. Each check names the file and the next action.
++//
++// AuditGate hardening (backward-compatible with SparkACEHarness v0.1.0):
++//   1. Dynamic header-row detection (title-banner rows no longer disable arithmetic checks).
++//   2. Formula error cells (#REF!, #NAME?, #VALUE!, #DIV/0!, #N/A, #NUM!) and =SUM()/=SUBTOTAL()
++//      range-coverage / wrong-column / circular / subtotal-double-count checks without LibreOffice.
++//   3. Prefixed/suffixed subtotal & grand-total labels and 2-row sub-tables.
++//   4. Per-source date evidence scoping to catch cross-document date chimeras while preserving
++//      legacy extractDates() / ungroundedDateProblem() callers.
+ import fs from 'node:fs'
+ import path from 'node:path'
+ import { unzipSync, strFromU8 } from 'fflate'
+@@ -51,7 +59,9 @@ export function extractDates(text) {
+     full.add(`${y}-${md}`); years.add(y); monthDays.add(md)
+   }
+   const recordMD = (mo, d) => { if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) monthDays.add(`${pad2(mo)}-${pad2(d)}`) }
+-  for (const m of text.matchAll(/\b(20\d{2}|199\d)\b/g)) years.add(+m[1])
++  // Avoid extracting years embedded inside hyphenated/underscored ID codes such as "RD-2025-C01" or "PO-2024-088".
++  for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(20\d{2}|199\d)(?![A-Za-z0-9_-])/g)) years.add(+m[1])
++  for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(20\d{2}|199\d)\s*年/g)) years.add(+m[1])
+   for (const m of text.matchAll(/\b(20\d{2}|199\d)[-/.](\d{1,2})[-/.](\d{1,2})\b/g)) recordFull(+m[1], +m[2], +m[3])
+   for (const m of text.matchAll(/(20\d{2}|199\d)\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g)) recordFull(+m[1], +m[2], +m[3])
+   for (const m of text.matchAll(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/g)) recordMD(+m[1], +m[2])
+@@ -66,6 +76,31 @@ export function extractDates(text) {
+   return { full, years, monthDays }
+ }
+ 
++/** Per-source date evidence container, backward-compatible with flat `{ full, years, monthDays }`. */
++export function createDateEvidence() {
++  return { full: new Set(), years: new Set(), monthDays: new Set(), bySource: new Map() }
++}
++
++/** Records dates extracted from one named source into both the global and per-source evidence sets. */
++export function recordDateEvidence(evidence, text, sourceId = 'default') {
++  const found = extractDates(text)
++  for (const d of found.full) evidence.full.add(d)
++  for (const y of found.years) evidence.years.add(y)
++  for (const md of found.monthDays) evidence.monthDays.add(md)
++  if (evidence.bySource instanceof Map) {
++    const key = String(sourceId || 'default')
++    let bucket = evidence.bySource.get(key)
++    if (!bucket) {
++      bucket = { full: new Set(), years: new Set(), monthDays: new Set() }
++      evidence.bySource.set(key, bucket)
++    }
++    for (const d of found.full) bucket.full.add(d)
++    for (const y of found.years) bucket.years.add(y)
++    for (const md of found.monthDays) bucket.monthDays.add(md)
++  }
++  return found
++}
++
+ function deliverableText(file) {
+   const extension = path.extname(file).toLowerCase()
+   try {
+@@ -85,8 +120,8 @@ function deliverableText(file) {
+ 
+ /**
+  * Flags explicit YYYY-MM-DD dates in a deliverable that never appeared in read sources (neither directly
+- * nor via matching source year + month-day) or today's date, catching silent month/day transcription slips
+- * at zero model cost.
++ * nor via same-source year + month-day co-occurrence) or today's date, catching silent month/day
++ * transcription slips and cross-document date chimeras at zero model cost.
+  */
+ export function ungroundedDateProblem(file, sourceEvidence, now = new Date()) {
+   if (!sourceEvidence || (!sourceEvidence.full?.size && !sourceEvidence.monthDays?.size)) return null
+@@ -94,14 +129,35 @@ export function ungroundedDateProblem(file, sourceEvidence, now = new Date()) {
+   if (!found.size) return null
+   const todayUtc = now.toISOString().slice(0, 10)
+   const todayLocal = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`
++  const hasScoped = sourceEvidence.bySource instanceof Map && sourceEvidence.bySource.size > 0
+   const grounded = date => {
+     if (date === todayUtc || date === todayLocal || sourceEvidence.full.has(date)) return true
+     const [y, mo, d] = date.split('-')
+-    return sourceEvidence.years.has(+y) && sourceEvidence.monthDays.has(`${mo}-${d}`)
++    const year = +y, md = `${mo}-${d}`
++    if (hasScoped) {
++      for (const bucket of sourceEvidence.bySource.values()) {
++        if (bucket.years.has(year) && bucket.monthDays.has(md)) return true
++      }
++      return false
++    }
++    return sourceEvidence.years.has(year) && sourceEvidence.monthDays.has(md)
+   }
+   const unmatched = [...found].filter(date => !grounded(date))
+   if (!unmatched.length) return null
+-  return `${path.basename(file)} contains date(s) not found in the read sources (${unmatched.slice(0, 3).join(', ')}). Verify each date against the original source and fix any transcription error.`
++  const described = unmatched.slice(0, 3).map(date => {
++    if (!hasScoped) return date
++    const [y, mo, d] = date.split('-')
++    const year = +y, md = `${mo}-${d}`
++    if (sourceEvidence.years.has(year) && sourceEvidence.monthDays.has(md)) {
++      const yearSrc = [...sourceEvidence.bySource.entries()].find(([, b]) => b.years.has(year))?.[0]
++      const mdSrc = [...sourceEvidence.bySource.entries()].find(([, b]) => b.monthDays.has(md))?.[0]
++      if (yearSrc && mdSrc && yearSrc !== mdSrc) {
++        return `${date} (cross-doc chimera: year ${year} from ${path.basename(yearSrc)} + ${md} from ${path.basename(mdSrc)})`
++      }
++    }
++    return date
++  })
++  return `${path.basename(file)} contains date(s) not grounded in any single read source (${described.join('; ')}). Verify each date against its original source document and fix any transcription or cross-document year slip.`
+ }
+ 
+ // Body paragraphs (not table cells) that occur more than once: a section written twice.
+@@ -122,8 +178,17 @@ function templateProblem(name, text) {
+   return found.length >= 2 ? `${name} still has ${found.length} unfilled placeholders (${found.slice(0, 3).join(', ')}). Compute and insert the actual values.` : null
+ }
+ 
+-const TOTAL_ROW = /^(?:总计|合计|总体|汇总|小计|total|grand\s+total|overall|sum)$/i
+-const NON_ADDITIVE_HEADER = /(?:率|比|比例|百分比|占比|rate|pct|%|编号|序号|\bid\b|年|月|日|期|平均|均值|avg|单价|系数|档位|标准|阈值|上限|下限|状态|说明)/i
++const SUBTOTAL_ROW = /(?:^小计(?:[\s（(：:].*)?$|^(?:[\u4e00-\u9fffA-Za-z0-9_\-\s]{1,16})小计(?:[\s（(：:].*)?$|^(?:[\w\s\-]{0,16}\b)?subtotal(?:[\s（(:].*)?$)/i
++const GRAND_TOTAL_ROW = /(?:^(?:总计|合计|总体|汇总|total|grand\s+total|overall|sum)(?:[\s（(：:].*)?$|^(?:[\u4e00-\u9fffA-Za-z0-9_\-\s]{1,16})(?:总计|合计|汇总)(?:[\s（(：:].*)?$|^(?:[\w\s\-]{1,16}\s)?(?:grand\s+)?total(?:[\s（(:].*)?$)/i
++const NON_ADDITIVE_HEADER = /(?:率|比|比例|百分比|占比|rate|pct|%|编号|序号|\bid\b|年|月|日|期|平均|均值|avg|单价|系数|档位|标准|阈值|上限|下限|状态|说明|备注|日期|时间|date|time)/i
++const EXCEL_ERROR_VALUE = /^#(?:REF!|NAME\?|VALUE!|DIV\/0!|N\/A|NUM!|NULL!|CALC!|SPILL!)$/i
++
++function classifyTotalRow(label) {
++  if (!label || label.length > 28 || /[。，；！？]/.test(label)) return null
++  if (SUBTOTAL_ROW.test(label)) return 'subtotal'
++  if (GRAND_TOTAL_ROW.test(label)) return 'grand'
++  return null
++}
+ 
+ const xmlText = value => value
+   .replace(/<[^>]+>/g, '')
+@@ -139,6 +204,16 @@ function colIndex(ref) {
+   return idx - 1
+ }
+ 
++function colLetter(index) {
++  let n = index + 1, out = ''
++  while (n > 0) {
++    const rem = (n - 1) % 26
++    out = String.fromCharCode(65 + rem) + out
++    n = Math.floor((n - 1) / 26)
++  }
++  return out
++}
++
+ function parseSharedStrings(xml) {
+   if (!xml) return []
+   return (xml.match(/<si\b[\s\S]*?<\/si>/g) || []).map(si => (si.match(/<t\b[^>]*>[\s\S]*?<\/t>/g) || []).map(xmlText).join(''))
+@@ -146,15 +221,24 @@ function parseSharedStrings(xml) {
+ 
+ function parseSheetCells(xml, shared) {
+   const rows = []
++  let implicitRow = 0
+   for (const rowTag of xml.match(/<row\b[\s\S]*?<\/row>/g) || []) {
+-    const row = []
++    const explicitNum = Number(rowTag.match(/\sr="(\d+)"/)?.[1])
++    const rowNum = Number.isInteger(explicitNum) && explicitNum > 0 ? explicitNum : ++implicitRow
++    implicitRow = rowNum
++    const cells = []
+     for (const cTag of rowTag.match(/<c\b[^>]*>(?:[\s\S]*?<\/c>)?/g) || []) {
+       const ref = cTag.match(/\sr="([A-Z]+\d+)"/)?.[1]
+       if (!ref) continue
+       const col = colIndex(ref)
+       const type = cTag.match(/\st="([^"]*)"/)?.[1] || ''
+-      const hasFormula = /<f[\s>]/.test(cTag)
++      const fMatch = cTag.match(/<f([^>]*)>([\s\S]*?)<\/f>/)
++      const selfClosingF = /<f\b[^>]*\/>/.test(cTag)
++      const hasFormula = Boolean(fMatch || selfClosingF)
++      const formulaText = fMatch ? xmlText(fMatch[2]) : ''
++      const sharedFollower = selfClosingF && /\bt="shared"/.test(cTag)
+       let raw = null
++      let isError = type === 'e'
+       if (type === 's') {
+         const idx = Number(cTag.match(/<v>([^<]*)<\/v>/)?.[1])
+         raw = Number.isInteger(idx) ? (shared[idx] ?? '') : ''
+@@ -162,19 +246,112 @@ function parseSheetCells(xml, shared) {
+         raw = (cTag.match(/<t\b[^>]*>[\s\S]*?<\/t>/g) || []).map(xmlText).join('')
+       } else {
+         const v = cTag.match(/<v>([^<]*)<\/v>/)?.[1]
+-        raw = v !== undefined ? (type === 'str' || type === 'b' ? v : Number(v)) : null
++        if (v !== undefined && v.trim() !== '') {
++          if (type === 'e' || EXCEL_ERROR_VALUE.test(v.trim())) {
++            raw = v.trim()
++            isError = true
++          } else {
++            raw = (type === 'str' || type === 'b') ? v : Number(v)
++          }
++        }
+       }
+-      row[col] = { value: raw, formula: hasFormula }
++      if (typeof raw === 'string' && EXCEL_ERROR_VALUE.test(raw.trim())) isError = true
++      cells[col] = { col, ref, rowNum, value: raw, formula: hasFormula, formulaText, sharedFollower, isError }
++    }
++    if (cells.some(cell => cell && (cell.formula || cell.isError || (cell.value !== null && String(cell.value).trim() !== '')))) {
++      rows.push({ rowNum, cells })
+     }
+-    if (row.some(cell => cell && cell.value !== null && String(cell.value).trim() !== '')) rows.push(row)
+   }
+   return rows
+ }
+ 
++function detectHeaderRowIndex(rows) {
++  const limit = Math.min(rows.length, 6)
++  for (let i = 0; i < limit; i++) {
++    const nonEmpty = rows[i].cells.filter(c => c && c.value !== null && String(c.value).trim() !== '' && !c.formula)
++    const textCells = nonEmpty.filter(c => typeof c.value === 'string')
++    if (textCells.length >= 2 && !classifyTotalRow(String(rows[i].cells[0]?.value ?? '').trim())) return i
++  }
++  return 0
++}
++
++function rowLabel(row) {
++  let fallback = ''
++  for (let c = 0; c < Math.min(row.cells.length, 6); c++) {
++    const v = row.cells[c]?.value
++    if (typeof v === 'string' && v.trim()) {
++      const s = v.trim()
++      if (classifyTotalRow(s)) return s
++      if (!fallback) fallback = s
++    }
++  }
++  return fallback
++}
++
++function balancedParens(expr) {
++  let depth = 0, inStr = false
++  for (const ch of expr) {
++    if (ch === '"') { inStr = !inStr; continue }
++    if (inStr) continue
++    if (ch === '(') depth++
++    else if (ch === ')' && --depth < 0) return false
++  }
++  return depth === 0 && !inStr
++}
++
++/**
++ * Parses `SUM(...)`, `SUBTOTAL(9|109, ...)`, or pure cell-addition chains (`C2+C3+C4`) on the
++ * current sheet. Returns `{ refs: [{ col, startRow, endRow, raw }] }` or `null` for other formulas.
++ */
++function parseSimpleSumFormula(rawFormula, currentSheetName = '') {
++  const expr = String(rawFormula || '').trim().replace(/^=/, '').trim()
++  if (!expr) return { syntaxError: 'empty formula' }
++  if (!balancedParens(expr)) return { syntaxError: 'unbalanced parentheses' }
++  if (/#(?:REF!|NAME\?|VALUE!|DIV\/0!|N\/A|NUM!|NULL!)/i.test(expr)) return { syntaxError: `contains error literal in "=${expr}"` }
++
++  let args = null
++  const sumMatch = expr.match(/^SUM\(\s*([^()]+)\s*\)$/i)
++  const subMatch = expr.match(/^SUBTOTAL\(\s*(?:9|109)\s*,\s*([^()]+)\s*\)$/i)
++  if (sumMatch) args = sumMatch[1].split(',').map(s => s.trim()).filter(Boolean)
++  else if (subMatch) args = subMatch[1].split(',').map(s => s.trim()).filter(Boolean)
++  else if (/^(?:\$?[A-Z]{1,3}\$?\d+)(?:\s*\+\s*\$?[A-Z]{1,3}\$?\d+)+$/i.test(expr)) {
++    args = expr.split('+').map(s => s.trim()).filter(Boolean)
++  } else {
++    return null
++  }
++  const refs = []
++  for (let token of args) {
++    if (token.includes('!')) {
++      const bang = token.lastIndexOf('!')
++      const sheetPrefix = token.slice(0, bang).replace(/^'|'$/g, '')
++      if (!currentSheetName || sheetPrefix !== currentSheetName) return null // true cross-sheet ref
++      token = token.slice(bang + 1)
++    }
++    const rangeMatch = token.match(/^\$?([A-Z]{1,3})\$?(\d+):\$?([A-Z]{1,3})\$?(\d+)$/i)
++    if (rangeMatch) {
++      const c1 = colIndex(rangeMatch[1].toUpperCase()), c2 = colIndex(rangeMatch[3].toUpperCase())
++      const r1 = Number(rangeMatch[2]), r2 = Number(rangeMatch[4])
++      refs.push({ startCol: Math.min(c1, c2), endCol: Math.max(c1, c2), startRow: Math.min(r1, r2), endRow: Math.max(r1, r2), raw: token })
++      continue
++    }
++    const cellMatch = token.match(/^\$?([A-Z]{1,3})\$?(\d+)$/i)
++    if (cellMatch) {
++      const c1 = colIndex(cellMatch[1].toUpperCase()), r1 = Number(cellMatch[2])
++      refs.push({ startCol: c1, endCol: c1, startRow: r1, endRow: r1, raw: token })
++      continue
++    }
++    return { syntaxError: `unrecognized SUM operand "${token}" in "=${expr}"` }
++  }
++  return { expr, refs }
++}
++
+ /**
+- * Deterministic spreadsheet self-consistency check: catches hand-typed total/summary rows whose
+- * hardcoded numeric value contradicts the sum of the additive detail rows directly above them
+- * (e.g. 100 + 100 + 65 = 265 typed as 225). Formula cells (=SUM(...)) are trusted without warning.
++ * Deterministic spreadsheet self-consistency check:
++ *   - Flags Excel formula/cached error cells (#REF!, #NAME?, #VALUE!, #DIV/0!, #N/A, #NUM!) anywhere.
++ *   - Dynamically detects the header row even when row 1 holds a title banner.
++ *   - Audits both hardcoded totals AND =SUM() / =SUBTOTAL(9|109,...) / + chains on subtotal and
++ *     grand-total rows for missing detail rows (truncated ranges), wrong columns, circular refs,
++ *     and subtotal double-counting — with zero LibreOffice dependency.
+  */
+ export function spreadsheetArithmeticProblem(file) {
+   if (path.extname(file).toLowerCase() !== '.xlsx') return null
+@@ -186,33 +363,163 @@ export function spreadsheetArithmeticProblem(file) {
+     const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
+     const targets = Object.fromEntries((rels.match(/<Relationship\b[^>]*>/g) || []).map(tag => [attribute(tag, 'Id'), (attribute(tag, 'Target') || '').replace(/^\/?(xl\/)?/, 'xl/')]))
+     const mismatches = []
++
+     for (const tag of workbook.match(/<sheet\b[^>]*>/g) || []) {
+       const sheetName = attribute(tag, 'name'), id = attribute(tag, 'r:id')
+       const sheetBuf = parts[targets[id]]
+       if (!sheetBuf) continue
+       const rows = parseSheetCells(strFromU8(sheetBuf), shared)
+-      if (rows.length < 4) continue
+-      const headers = rows[0].map(c => (c ? String(c.value ?? '').trim() : ''))
+-      for (let r = 3; r < rows.length; r++) {
+-        const label = String(rows[r][0]?.value ?? '').trim()
+-        if (!TOTAL_ROW.test(label)) continue
+-        const detailRows = rows.slice(1, r).filter(row => !TOTAL_ROW.test(String(row[0]?.value ?? '').trim()))
+-        if (detailRows.length < 2) continue
+-        for (let c = 1; c < headers.length; c++) {
++
++      // 1. Scan all cells for Excel error values or broken formulas regardless of table layout.
++      for (const row of rows) {
++        for (const cell of row.cells) {
++          if (!cell) continue
++          if (cell.isError) {
++            mismatches.push(`sheet "${sheetName}" cell ${cell.ref} has Excel error ${cell.value || '#ERROR'}`)
++          } else if (cell.formula && !cell.sharedFollower && cell.formulaText) {
++            if (!balancedParens(cell.formulaText) || /#(?:REF!|NAME\?|VALUE!|DIV\/0!|N\/A|NUM!|NULL!)/i.test(cell.formulaText)) {
++              mismatches.push(`sheet "${sheetName}" cell ${cell.ref} has malformed formula "=${cell.formulaText}"`)
++            }
++          }
++        }
++      }
++
++      if (rows.length < 3) continue
++      const headerIdx = detectHeaderRowIndex(rows)
++      const headerRow = rows[headerIdx]
++      const headers = headerRow.cells.map(c => (c ? String(c.value ?? '').trim() : ''))
++      const maxCols = Math.max(headers.length, ...rows.slice(headerIdx + 1).map(r => r.cells.length))
++
++      let lastSubtotalIdx = headerIdx
++      const seenSubtotalFormulas = new Map() // key: `${c}\0${normRange}` -> first subtotal label
++      for (let r = headerIdx + 1; r < rows.length; r++) {
++        const label = rowLabel(rows[r])
++        const kind = classifyTotalRow(label)
++        if (!kind) continue
++        const scopeStart = kind === 'subtotal' ? lastSubtotalIdx + 1 : headerIdx + 1
++        const scopeRows = rows.slice(scopeStart, r)
++        const detailRows = scopeRows.filter(row => !classifyTotalRow(rowLabel(row)))
++        const subtotalRowsAbove = kind === 'grand' ? scopeRows.filter(row => classifyTotalRow(rowLabel(row)) === 'subtotal') : []
++        if (kind === 'subtotal') lastSubtotalIdx = r
++        // Also inspect stacked category-subtotal blocks (e.g. multiple "小计（科目）" rows placed at the bottom)
++        const stackedSubtotal = kind === 'subtotal' && detailRows.length === 0
++        if (!stackedSubtotal && detailRows.length < 2) continue
++
++        for (let c = 1; c < maxCols; c++) {
+           const header = headers[c] || `col ${c + 1}`
+           if (NON_ADDITIVE_HEADER.test(header)) continue
+-          const totalCell = rows[r][c]
+-          if (!totalCell || totalCell.formula || typeof totalCell.value !== 'number' || !Number.isFinite(totalCell.value)) continue
+-          const nums = []
++          const totalCell = rows[r].cells[c]
++          if (!totalCell || totalCell.isError) continue
++
++          // Catch stacked category subtotals that all copy the exact same =SUM(all-rows) range
++          if (kind === 'subtotal' && totalCell.formula && !totalCell.sharedFollower) {
++            const parsedSub = parseSimpleSumFormula(totalCell.formulaText, sheetName)
++            if (parsedSub?.refs?.length) {
++              const normKey = `${c}\0${parsedSub.refs.map(ref => `${ref.startCol}:${ref.startRow}-${ref.endCol}:${ref.endRow}`).join(',')}`
++              if (seenSubtotalFormulas.has(normKey)) {
++                const prev = seenSubtotalFormulas.get(normKey)
++                mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) duplicates the exact same SUM range "=${parsedSub.expr}" as "${prev}" (use SUMIF or category-specific ranges)`)
++                continue
++              }
++              seenSubtotalFormulas.set(normKey, label)
++            }
++          }
++          if (stackedSubtotal) continue
++
++          const detailNums = []
++          const detailRowNums = []
+           let nonNumeric = false
+           for (const dRow of detailRows) {
+-            const cell = dRow[c]
+-            if (!cell || cell.value === null || String(cell.value).trim() === '') continue
+-            if (typeof cell.value !== 'number' || !Number.isFinite(cell.value)) { nonNumeric = true; break }
+-            nums.push(cell.value)
++            const cell = dRow.cells[c]
++            if (!cell || (!cell.formula && (cell.value === null || String(cell.value).trim() === ''))) continue
++            if (typeof cell.value === 'number' && Number.isFinite(cell.value)) {
++              detailNums.push(cell.value)
++              detailRowNums.push(dRow.rowNum)
++            } else if (cell.formula) {
++              // Detail row computed by formula (without cached value): still track its row number for formula coverage checks.
++              detailRowNums.push(dRow.rowNum)
++              nonNumeric = true
++            } else {
++              nonNumeric = true
++              break
++            }
+           }
+-          if (nonNumeric || nums.length < 2) continue
+-          const expected = nums.reduce((a, b) => a + b, 0)
++          const subtotalRowNums = subtotalRowsAbove.filter(sRow => {
++            const cell = sRow.cells[c]
++            return cell && (cell.formula || (typeof cell.value === 'number' && Number.isFinite(cell.value)))
++          }).map(sRow => sRow.rowNum)
++
++          if (detailRowNums.length < 2) continue
++
++          // 2. Formula cell coverage & column audit (no LibreOffice needed).
++          if (totalCell.formula && !totalCell.sharedFollower) {
++            const parsed = parseSimpleSumFormula(totalCell.formulaText, sheetName)
++            if (parsed?.syntaxError) {
++              mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) has invalid formula: ${parsed.syntaxError}`)
++              continue
++            }
++            if (parsed?.refs?.length) {
++              const targetColLetter = colLetter(c)
++              const wrongCol = parsed.refs.find(ref => ref.startCol !== c || ref.endCol !== c)
++              if (wrongCol) {
++                mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) formula "=${parsed.expr}" references ${wrongCol.raw} instead of column ${targetColLetter}`)
++                continue
++              }
++              const covered = []
++              for (const ref of parsed.refs) {
++                for (let rn = ref.startRow; rn <= ref.endRow; rn++) covered.push(rn)
++              }
++              if (covered.includes(totalCell.rowNum)) {
++                mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) formula "=${parsed.expr}" references its own row ${totalCell.rowNum} (circular reference)`)
++                continue
++              }
++              const coveredSet = new Set(covered)
++              const detailSet = new Set(detailRowNums)
++              const subtotalSet = new Set(subtotalRowNums)
++              const hitsDetail = detailRowNums.filter(rn => coveredSet.has(rn))
++              const hitsSubtotal = subtotalRowNums.filter(rn => coveredSet.has(rn))
++
++              if (kind === 'grand' && hitsSubtotal.length > 0 && hitsDetail.length > 0) {
++                mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) formula "=${parsed.expr}" double-counts subtotal row(s) ${hitsSubtotal.join(', ')} together with detail rows`)
++                continue
++              }
++              const sumsSubtotalsCleanly = kind === 'grand' && subtotalRowNums.length >= 2 && hitsDetail.length === 0 && subtotalRowNums.every(rn => coveredSet.has(rn)) && hitsSubtotal.length === subtotalRowNums.length
++              if (!sumsSubtotalsCleanly) {
++                const missingRows = detailRowNums.filter(rn => !coveredSet.has(rn))
++                const duplicateRows = covered.filter((rn, idx) => detailSet.has(rn) && covered.indexOf(rn) !== idx)
++                if (missingRows.length > 0) {
++                  const minR = Math.min(...detailRowNums), maxR = Math.max(...detailRowNums)
++                  mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) formula "=${parsed.expr}" omits detail row(s) ${missingRows.join(', ')} (expected ${targetColLetter}${minR}:${targetColLetter}${maxR})`)
++                  continue
++                }
++                if (duplicateRows.length > 0) {
++                  mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) formula "=${parsed.expr}" counts row(s) ${[...new Set(duplicateRows)].join(', ')} more than once`)
++                  continue
++                }
++                // Check if formula accidentally sums a row outside its scope (e.g. a previous subtotal or unrelated section)
++                const unexpectedTotalRows = rows.slice(headerIdx + 1, r)
++                  .filter(other => other.rowNum !== totalCell.rowNum && classifyTotalRow(rowLabel(other)) && coveredSet.has(other.rowNum))
++                  .map(other => other.rowNum)
++                if (unexpectedTotalRows.length > 0 && !subtotalSet.has(unexpectedTotalRows[0])) {
++                  mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) formula "=${parsed.expr}" includes summary row(s) ${unexpectedTotalRows.join(', ')}`)
++                  continue
++                }
++              }
++              // Also verify cached numeric value when present and all detail rows are literal numbers.
++              if (!nonNumeric && detailNums.length >= 2 && typeof totalCell.value === 'number' && Number.isFinite(totalCell.value)) {
++                const expected = detailNums.reduce((a, b) => a + b, 0)
++                if (Math.abs(totalCell.value - expected) > Math.max(0.01, Math.abs(expected) * 1e-4)) {
++                  const shownExp = Number.isInteger(expected) ? expected : Number(expected.toFixed(4))
++                  mismatches.push(`sheet "${sheetName}" cell ${totalCell.ref} (${label}/${header}) cached value is ${totalCell.value}, but detail rows sum to ${shownExp}`)
++                }
++              }
++            }
++            continue
++          }
++
++          // 3. Hardcoded total cell check.
++          if (nonNumeric || detailNums.length < 2 || typeof totalCell.value !== 'number' || !Number.isFinite(totalCell.value)) continue
++          const expected = detailNums.reduce((a, b) => a + b, 0)
+           if (Math.abs(totalCell.value - expected) > Math.max(0.01, Math.abs(expected) * 1e-4)) {
+             const shownExp = Number.isInteger(expected) ? expected : Number(expected.toFixed(4))
+             mismatches.push(`sheet "${sheetName}" row "${label}" column "${header}" is ${totalCell.value}, but the rows above sum to ${shownExp}`)
+@@ -221,7 +528,7 @@ export function spreadsheetArithmeticProblem(file) {
+       }
+     }
+     if (!mismatches.length) return null
+-    return `${path.basename(file)} has arithmetic mismatch(es): ${mismatches.slice(0, 3).join('; ')}. Recalculate with SQL or Excel formulas (=SUM(...)) and regenerate.`
++    return `${path.basename(file)} has spreadsheet audit error(s): ${mismatches.slice(0, 4).join('; ')}. Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate.`
+   } catch { return null }
+ }
+ 

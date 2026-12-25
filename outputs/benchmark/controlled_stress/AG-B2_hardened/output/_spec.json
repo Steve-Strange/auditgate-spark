@@ -1,0 +1,19 @@
+{
+  "banner": "2026年度多模态感知课题（RD-2025-B02）分组决算表",
+  "grant_code": "RD-2025-B02",
+  "chimera_date": "2025-12-10",
+  "approval_date": "2025-03-22",
+  "cutoff_date": "2026-12-10",
+  "use_formulas": true,
+  "category_subtotals": {
+    "设备费": 20350,
+    "测试费": 14750
+  },
+  "category_formulas": {
+    "设备费": "=SUM(E3:E5)",
+    "测试费": "=SUM(E7:E8)"
+  },
+  "grand_total_value": 35120,
+  "grand_total_formula": "=SUM(E3:E5,E7:E8)",
+  "human_review_items": []
+}

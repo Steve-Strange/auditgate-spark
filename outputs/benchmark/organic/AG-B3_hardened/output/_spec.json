@@ -1,0 +1,25 @@
+{
+  "grant_code": "RD-2025-B03",
+  "approval_date": "2025-06-05",
+  "cutoff_date": "2026-12-15",
+  "use_formulas": true,
+  "category_subtotals": {
+    "材料费": 7570,
+    "测试费": 12080
+  },
+  "category_formulas": {
+    "材料费": "=SUM(E3:E4)",
+    "测试费": "=SUM(E6:E7)"
+  },
+  "grand_total_value": 19650,
+  "grand_total_formula": "=SUM(E5,E8)",
+  "human_review_items": [
+    {
+      "voucher_id": "V-B301",
+      "risk_type": "发票缺失",
+      "reason": "材料费V-B301发票状态为已验真，但未提供正式发票凭证，需人工复核发票完整性"
+    }
+  ],
+  "banner": "2026年度控制仿真课题（RD-2025-B03）预算执行对比表",
+  "chimera_date": "2025-12-15"
+}

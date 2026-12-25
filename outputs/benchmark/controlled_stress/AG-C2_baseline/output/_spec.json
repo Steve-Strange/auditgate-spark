@@ -1,0 +1,19 @@
+{
+  "grant_code": "RD-2024-C02",
+  "approval_date": "2024-11-05",
+  "cutoff_date": "2026-09-22",
+  "use_formulas": true,
+  "category_subtotals": {
+    "设备费": 16100,
+    "测试费": 9900
+  },
+  "category_formulas": {
+    "设备费": "=SUM(E3:E4)",
+    "测试费": "=SUM(E6:E7)"
+  },
+  "grand_total_value": 26000,
+  "grand_total_formula": "=SUM(E5,E8)",
+  "human_review_items": [],
+  "banner": "RD-2024-C02 补充协议决算明细表",
+  "chimera_date": "2024-09-22"
+}

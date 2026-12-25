@@ -1,0 +1,19 @@
+{
+  "grant_code": "RD-2025-B01",
+  "approval_date": "2025-04-08",
+  "cutoff_date": "2026-11-30",
+  "use_formulas": true,
+  "category_subtotals": {
+    "设备费": 27900,
+    "材料费": 14860
+  },
+  "category_formulas": {
+    "设备费": "=SUM(E3:E6)",
+    "材料费": "=SUM(E8:E13)"
+  },
+  "grand_total_value": 42760,
+  "grand_total_formula": "=SUM(E7,E14)",
+  "human_review_items": [],
+  "banner": "2026年度研发课题（RD-2025-B01）支出公式核对表",
+  "chimera_date": "2025-11-30"
+}

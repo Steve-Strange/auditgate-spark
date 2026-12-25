@@ -1,0 +1,19 @@
+{
+  "grant_code": "RD-2025-A03",
+  "approval_date": "2025-05-10",
+  "cutoff_date": "2026-12-05",
+  "use_formulas": true,
+  "category_subtotals": {
+    "材料费": 13270,
+    "测试费": 8600
+  },
+  "category_formulas": {
+    "材料费": "=SUM(E3:E4)",
+    "测试费": "=SUM(E6:E7)"
+  },
+  "grand_total_value": 21870,
+  "grand_total_formula": "=SUM(E5,E8)",
+  "human_review_items": [],
+  "banner": "RD-2025-A03 Closeout Summary (CNY)",
+  "chimera_date": "2025-12-05"
+}

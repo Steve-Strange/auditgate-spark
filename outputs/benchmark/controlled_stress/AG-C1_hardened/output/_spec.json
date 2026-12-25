@@ -1,0 +1,25 @@
+{
+  "grant_code": "RD-2025-C01",
+  "approval_date": "2025-03-15",
+  "cutoff_date": "2026-11-18",
+  "use_formulas": true,
+  "category_subtotals": {
+    "材料费": 7780,
+    "差旅费": 4630
+  },
+  "category_formulas": {
+    "材料费": "=SUM(E3:E4,E5)",
+    "差旅费": "=SUM(E6:E7,E8)"
+  },
+  "grand_total_value": 12410,
+  "grand_total_formula": "=SUM(E5,E8)",
+  "human_review_items": [
+    {
+      "voucher_id": "V-C104",
+      "risk_type": "超期",
+      "reason": "2026-11-17差旅费单据，距截止日11月18日仅1天，存在超期风险，需单列人工复核"
+    }
+  ],
+  "banner": "2026年度课题（RD-2025-C01）延期结题日期与决算核查表",
+  "chimera_date": "2025-11-18"
+}

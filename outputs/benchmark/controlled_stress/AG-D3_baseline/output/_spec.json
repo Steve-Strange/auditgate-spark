@@ -1,0 +1,25 @@
+{
+  "grant_code": "RD-2025-D03",
+  "approval_date": "2025-02-28",
+  "cutoff_date": "2026-12-01",
+  "use_formulas": true,
+  "category_subtotals": {
+    "设备费": 99000,
+    "材料费": 6250
+  },
+  "category_formulas": {
+    "设备费": "=SUM(E3:E4)",
+    "材料费": "=SUM(E6:E7)"
+  },
+  "grand_total_value": 105250,
+  "grand_total_formula": "=SUM(E5,E8)",
+  "human_review_items": [
+    {
+      "voucher_id": "V-D302",
+      "risk_type": "发票缺失",
+      "reason": "仅附内部收据，不符合税务验真正式发票要求，需人工复核"
+    }
+  ],
+  "banner": "2026年度研发课题（RD-2025-D03）大额设备采购决算表",
+  "chimera_date": null
+}

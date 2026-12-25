@@ -1,0 +1,25 @@
+{
+  "grant_code": "RD-2025-D02",
+  "approval_date": "2025-04-02",
+  "cutoff_date": "2026-11-28",
+  "use_formulas": true,
+  "category_subtotals": {
+    "会议费": 3600,
+    "差旅费": 3770
+  },
+  "category_formulas": {
+    "会议费": "=SUM(E3:E4)",
+    "差旅费": "=SUM(E6:E7)"
+  },
+  "grand_total_value": 7370,
+  "grand_total_formula": "=SUM(E5,E8)",
+  "human_review_items": [
+    {
+      "voucher_id": "V-D202",
+      "risk_type": "科目错归",
+      "reason": "项目研讨晚宴及酒水消费属于会议费，但立项批复明确会议费仅限场地租赁、资料印制与规定标准工作餐，严禁列支酒水及高档招待宴请，存在科目归属争议"
+    }
+  ],
+  "banner": "2026年度研发课题（RD-2025-D02）会议与差旅决算表",
+  "chimera_date": null
+}

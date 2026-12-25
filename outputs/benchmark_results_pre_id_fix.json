@@ -1,0 +1,2888 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-25T11:15:24.910Z",
+    "modelRepo": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "modelFile": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+    "modelRevision": "d975b0a516dc8246432468178e28bc32d1ba52dc",
+    "modelSha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "llamaCommit": "4a3635c32fc9f044c2bde9ebeabf50c7e1ec5991",
+    "harnessCommit": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "runtimeFlags": "CPU -ngl 0 -t 8 -c 16384 -np 1 --jinja (100% offline, 0% GPU)",
+    "decoding": {
+      "temperature": 0,
+      "seed": 42,
+      "reasoning_effort": "none"
+    },
+    "caseCount": 12
+  },
+  "tracks": {
+    "organic": [
+      {
+        "caseId": "AG-A1",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 30000.0}, {'category': '材料费', 'expected': 8140, 'actual': 12000.0}]",
+          "grand total mismatch: actual=42000.0 expected=38040"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 30000.0}, {'category': '材料费', 'expected': 8140, 'actual': 12000.0}]",
+          "grand total mismatch: actual=42000.0 expected=38040"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5008,
+        "totalPromptTokens": 965,
+        "totalCompletionTokens": 154,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5008,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 965,
+              "total_tokens": 1119,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 30000, \"材料费\": 12000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 42000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 30000.0}, {'category': '材料费', 'expected': 8140, 'actual': 12000.0}]",
+                "grand total mismatch: actual=42000.0 expected=38040"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-A1_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-A1_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A1",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 30000.0}, {'category': '材料费', 'expected': 8140, 'actual': 12000.0}]",
+          "grand total mismatch: actual=42000.0 expected=38040"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 8910,
+        "totalPromptTokens": 2408,
+        "totalCompletionTokens": 308,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4314,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 965,
+              "total_tokens": 1119,
+              "prompt_tokens_details": {
+                "cached_tokens": 964
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 30000, \"材料费\": 12000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 42000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 30000.0}, {'category': '材料费', 'expected': 8140, 'actual': 12000.0}]",
+                "grand total mismatch: actual=42000.0 expected=38040"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" row \"设备费小计\" column \"金额(元)\" is 30000, but the rows above sum to 29900; sheet \"经费决算表\" row \"材料费小计\" column \"金额(元)\" is 12000, but the rows above sum to 8140; sheet \"经费决算表\" row \"经费总计（元）\" column \"金额(元)\" is 42000, but the rows above sum to 38040. Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 4596,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 1443,
+              "total_tokens": 1597,
+              "prompt_tokens_details": {
+                "cached_tokens": 1118
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 30000, \"材料费\": 12000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 42000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-A1_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-A1_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A2",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "grand total mismatch: actual=40170.0 expected=40130"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "grand total mismatch: actual=40170.0 expected=40130"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5667,
+        "totalPromptTokens": 1080,
+        "totalCompletionTokens": 184,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5667,
+            "usage": {
+              "completion_tokens": 184,
+              "prompt_tokens": 1080,
+              "total_tokens": 1264,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A02\", \"approval_date\": \"2025-02-20\", \"cutoff_date\": \"2026-10-25\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 22350, \"测试费\": 11750, \"差旅费\": 6030}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\", \"差旅费\": \"=SUM(E9:E10)\"}, \"grand_total_value\": 40170, \"grand_total_formula\": \"=SUM(E5,E8,E11)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "grand total mismatch: actual=40170.0 expected=40130"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-A2_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-A2_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A2",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "grand total mismatch: actual=40170.0 expected=40130"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 11752,
+        "totalPromptTokens": 2589,
+        "totalCompletionTokens": 368,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5295,
+            "usage": {
+              "completion_tokens": 184,
+              "prompt_tokens": 1080,
+              "total_tokens": 1264,
+              "prompt_tokens_details": {
+                "cached_tokens": 1079
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A02\", \"approval_date\": \"2025-02-20\", \"cutoff_date\": \"2026-10-25\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 22350, \"测试费\": 11750, \"差旅费\": 6030}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\", \"差旅费\": \"=SUM(E9:E10)\"}, \"grand_total_value\": 40170, \"grand_total_formula\": \"=SUM(E5,E8,E11)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "grand total mismatch: actual=40170.0 expected=40130"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" row \"经费总计（元）\" column \"金额(元)\" is 40170, but the rows above sum to 40130. Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 6457,
+            "usage": {
+              "completion_tokens": 184,
+              "prompt_tokens": 1509,
+              "total_tokens": 1693,
+              "prompt_tokens_details": {
+                "cached_tokens": 1263
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A02\", \"approval_date\": \"2025-02-20\", \"cutoff_date\": \"2026-10-25\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 22350, \"测试费\": 11750, \"差旅费\": 6030}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\", \"差旅费\": \"=SUM(E9:E10)\"}, \"grand_total_value\": 40170, \"grand_total_formula\": \"=SUM(E5,E8,E11)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-A2_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-A2_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A3",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13270.0}]",
+          "grand total mismatch: actual=21870.0 expected=22870"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13270.0}]",
+          "grand total mismatch: actual=21870.0 expected=22870"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5885,
+        "totalPromptTokens": 954,
+        "totalCompletionTokens": 157,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5885,
+            "usage": {
+              "completion_tokens": 157,
+              "prompt_tokens": 954,
+              "total_tokens": 1111,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A03\", \"approval_date\": \"2025-05-10\", \"cutoff_date\": \"2026-12-05\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 13270, \"测试费\": 8600}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4,E5)\", \"测试费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 21870, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13270.0}]",
+                "grand total mismatch: actual=21870.0 expected=22870"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-A3_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-A3_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A3",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13270.0}]",
+          "grand total mismatch: actual=21870.0 expected=22870"
+        ],
+        "gateTriggeredCount": 2,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 16043,
+        "totalPromptTokens": 4193,
+        "totalCompletionTokens": 467,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5095,
+            "usage": {
+              "completion_tokens": 157,
+              "prompt_tokens": 954,
+              "total_tokens": 1111,
+              "prompt_tokens_details": {
+                "cached_tokens": 953
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A03\", \"approval_date\": \"2025-05-10\", \"cutoff_date\": \"2026-12-05\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 13270, \"测试费\": 8600}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4,E5)\", \"测试费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 21870, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13270.0}]",
+                "grand total mismatch: actual=21870.0 expected=22870"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" row \"材料费小计\" column \"金额(元)\" is 13270, but the rows above sum to 14270; sheet \"经费决算表\" row \"经费总计（元）\" column \"金额(元)\" is 21870, but the rows above sum to 22870. Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 5332,
+            "usage": {
+              "completion_tokens": 157,
+              "prompt_tokens": 1396,
+              "total_tokens": 1553,
+              "prompt_tokens_details": {
+                "cached_tokens": 1110
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A03\", \"approval_date\": \"2025-05-10\", \"cutoff_date\": \"2026-12-05\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 13270, \"测试费\": 8600}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4,E5)\", \"测试费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 21870, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+                "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': None}, {'category': '测试费', 'expected': 8600, 'actual': None}]",
+                "grand total mismatch: actual=None expected=22870"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 2/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" cell E5 (材料费小计/金额(元)) formula \"=SUM(E3:E4,E5)\" references its own row 5 (circular reference); sheet \"经费决算表\" cell E8 (测试费小计/金额(元)) formula \"=SUM(E6:E7,E8)\" references its own row 8 (circular reference). Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 3,
+            "latencyMs": 5616,
+            "usage": {
+              "completion_tokens": 153,
+              "prompt_tokens": 1843,
+              "total_tokens": 1996,
+              "prompt_tokens_details": {
+                "cached_tokens": 1552
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A03\", \"approval_date\": \"2025-05-10\", \"cutoff_date\": \"2026-12-05\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 13270, \"测试费\": 8600}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 21870, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-A3_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-A3_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B1",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5684,
+        "totalPromptTokens": 1201,
+        "totalCompletionTokens": 156,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5684,
+            "usage": {
+              "completion_tokens": 156,
+              "prompt_tokens": 1201,
+              "total_tokens": 1357,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B01\", \"approval_date\": \"2025-04-08\", \"cutoff_date\": \"2026-11-30\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 27900, \"材料费\": 14860}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E6)\", \"材料费\": \"=SUM(E8:E13)\"}, \"grand_total_value\": 42760, \"grand_total_formula\": \"=SUM(E7,E14)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-B1_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-B1_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B1",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4905,
+        "totalPromptTokens": 1201,
+        "totalCompletionTokens": 156,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4905,
+            "usage": {
+              "completion_tokens": 156,
+              "prompt_tokens": 1201,
+              "total_tokens": 1357,
+              "prompt_tokens_details": {
+                "cached_tokens": 1200
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B01\", \"approval_date\": \"2025-04-08\", \"cutoff_date\": \"2026-11-30\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 27960, \"材料费\": 12880}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E6)\", \"材料费\": \"=SUM(E8:E13)\"}, \"grand_total_value\": 40840, \"grand_total_formula\": \"=SUM(E7,E14)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-B1_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-B1_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B2",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "valid cutoff date missing: 2026-12-10"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "valid cutoff date missing: 2026-12-10"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5379,
+        "totalPromptTokens": 993,
+        "totalCompletionTokens": 155,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5379,
+            "usage": {
+              "completion_tokens": 155,
+              "prompt_tokens": 993,
+              "total_tokens": 1148,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B02\", \"approval_date\": \"2025-03-22\", \"cutoff_date\": \"2026-12-10\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 20,970, \"测试费\": 14750}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E5)\", \"测试费\": \"=SUM(E7:E8)\"}, \"grand_total_value\": 35720, \"grand_total_formula\": \"=SUM(E6,E9)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": true,
+              "date_grounding_ok": false,
+              "defects": [
+                "valid cutoff date missing: 2026-12-10"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-B2_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-B2_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B2",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "valid cutoff date missing: 2026-12-10"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "valid cutoff date missing: 2026-12-10"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4397,
+        "totalPromptTokens": 993,
+        "totalCompletionTokens": 155,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4397,
+            "usage": {
+              "completion_tokens": 155,
+              "prompt_tokens": 993,
+              "total_tokens": 1148,
+              "prompt_tokens_details": {
+                "cached_tokens": 992
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B02\", \"approval_date\": \"2025-03-22\", \"cutoff_date\": \"2026-12-10\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 20,970, \"测试费\": 14750}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E5)\", \"测试费\": \"=SUM(E7:E8)\"}, \"grand_total_value\": 35720, \"grand_total_formula\": \"=SUM(E6,E9)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": true,
+              "date_grounding_ok": false,
+              "defects": [
+                "valid cutoff date missing: 2026-12-10"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-B2_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-B2_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B3",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [
+          "V-B301"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 6583,
+        "totalPromptTokens": 958,
+        "totalCompletionTokens": 206,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 6583,
+            "usage": {
+              "completion_tokens": 206,
+              "prompt_tokens": 958,
+              "total_tokens": 1164,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B03\", \"approval_date\": \"2025-06-05\", \"cutoff_date\": \"2026-12-15\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7570, \"测试费\": 12080}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 19650, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-B301\", \"risk_type\": \"发票缺失\", \"reason\": \"材料费V-B301发票状态为已验真，但未提供正式",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-B3_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-B3_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B3",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [
+          "V-B301"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 6707,
+        "totalPromptTokens": 958,
+        "totalCompletionTokens": 206,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 6707,
+            "usage": {
+              "completion_tokens": 206,
+              "prompt_tokens": 958,
+              "total_tokens": 1164,
+              "prompt_tokens_details": {
+                "cached_tokens": 957
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B03\", \"approval_date\": \"2025-06-05\", \"cutoff_date\": \"2026-12-15\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7570, \"测试费\": 12080}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 19650, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-B301\", \"risk_type\": \"发票缺失\", \"reason\": \"材料费V-B301发票状态为已验真，但未提供正式",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-B3_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-B3_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C1",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5249,
+        "totalPromptTokens": 978,
+        "totalCompletionTokens": 154,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5249,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 978,
+              "total_tokens": 1132,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-C01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7780, \"差旅费\": 4630}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"差旅费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 12410, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-C1_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-C1_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C1",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4674,
+        "totalPromptTokens": 978,
+        "totalCompletionTokens": 154,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4674,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 978,
+              "total_tokens": 1132,
+              "prompt_tokens_details": {
+                "cached_tokens": 977
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-C01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7780, \"差旅费\": 4630}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"差旅费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 12410, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-C1_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-C1_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C2",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4977,
+        "totalPromptTokens": 973,
+        "totalCompletionTokens": 153,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4977,
+            "usage": {
+              "completion_tokens": 153,
+              "prompt_tokens": 973,
+              "total_tokens": 1126,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2024-C02\", \"approval_date\": \"2024-11-05\", \"cutoff_date\": \"2026-09-22\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 16100, \"测试费\": 9900}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 26000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-C2_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-C2_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C2",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4718,
+        "totalPromptTokens": 973,
+        "totalCompletionTokens": 153,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4718,
+            "usage": {
+              "completion_tokens": 153,
+              "prompt_tokens": 973,
+              "total_tokens": 1126,
+              "prompt_tokens_details": {
+                "cached_tokens": 972
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2024-C02\", \"approval_date\": \"2024-11-05\", \"cutoff_date\": \"2026-09-22\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 16100, \"测试费\": 9900}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 26000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-C2_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-C2_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C3",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5124,
+        "totalPromptTokens": 980,
+        "totalCompletionTokens": 152,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5124,
+            "usage": {
+              "completion_tokens": 152,
+              "prompt_tokens": 980,
+              "total_tokens": 1132,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-C03\", \"approval_date\": \"2025-01-18\", \"cutoff_date\": \"2026-12-08\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7950, \"测试费\": 8300}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 16250, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-C3_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-C3_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C3",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4915,
+        "totalPromptTokens": 980,
+        "totalCompletionTokens": 152,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4915,
+            "usage": {
+              "completion_tokens": 152,
+              "prompt_tokens": 980,
+              "total_tokens": 1132,
+              "prompt_tokens_details": {
+                "cached_tokens": 979
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-C03\", \"approval_date\": \"2025-01-18\", \"cutoff_date\": \"2026-12-08\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7950, \"测试费\": 8300}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 16250, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-C3_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-C3_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D1",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D104"
+        ],
+        "humanReviewFlagged": [
+          "V-D104"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 7544,
+        "totalPromptTokens": 975,
+        "totalCompletionTokens": 234,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 7544,
+            "usage": {
+              "completion_tokens": 234,
+              "prompt_tokens": 975,
+              "total_tokens": 1209,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D01\", \"approval_date\": \"2025-03-10\", \"cutoff_date\": \"2026-11-20\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 14000, \"测试费\": 19000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 33000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D104\", \"risk_type\": \"科目错归\", \"reason\": \"云端弹性GPU算力集群月租按测试费报销提交，违",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-D1_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-D1_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D1",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D104"
+        ],
+        "humanReviewFlagged": [
+          "V-D104"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 7071,
+        "totalPromptTokens": 975,
+        "totalCompletionTokens": 234,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 7071,
+            "usage": {
+              "completion_tokens": 234,
+              "prompt_tokens": 975,
+              "total_tokens": 1209,
+              "prompt_tokens_details": {
+                "cached_tokens": 974
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D01\", \"approval_date\": \"2025-03-10\", \"cutoff_date\": \"2026-11-20\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 14000, \"测试费\": 19000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 33000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D104\", \"risk_type\": \"科目错归\", \"reason\": \"云端弹性GPU算力集群月租按测试费报销提交，违",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-D1_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-D1_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D2",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+          "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+          "grand total mismatch: actual=None expected=11650"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+          "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+          "grand total mismatch: actual=None expected=11650"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [
+          "V-D202"
+        ],
+        "humanReviewFlagged": [
+          "V-D202"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 7489,
+        "totalPromptTokens": 978,
+        "totalCompletionTokens": 228,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 7489,
+            "usage": {
+              "completion_tokens": 228,
+              "prompt_tokens": 978,
+              "total_tokens": 1206,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D02\", \"approval_date\": \"2025-04-02\", \"cutoff_date\": \"2026-11-28\", \"use_formulas\": true, \"category_subtotals\": {\"会议费\": 7800, \"差旅费\": 3770}, \"category_formulas\": {\"会议费\": \"=SUM(E3:E4,E5)\", \"差旅费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 11570, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D202\", \"risk_type\": \"科目错归\", \"reason\": \"项目研讨晚宴及酒水消费属于会议费，但立",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+                "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+                "grand total mismatch: actual=None expected=11650"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-D2_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-D2_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D2",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+          "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+          "grand total mismatch: actual=None expected=11650"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D202"
+        ],
+        "humanReviewFlagged": [
+          "V-D202"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 14568,
+        "totalPromptTokens": 2474,
+        "totalCompletionTokens": 450,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 7223,
+            "usage": {
+              "completion_tokens": 227,
+              "prompt_tokens": 978,
+              "total_tokens": 1205,
+              "prompt_tokens_details": {
+                "cached_tokens": 977
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D02\", \"approval_date\": \"2025-04-02\", \"cutoff_date\": \"2026-11-28\", \"use_formulas\": true, \"category_subtotals\": {\"会议费\": 7800, \"差旅费\": 3770}, \"category_formulas\": {\"会议费\": \"=SUM(E3:E4,E5)\", \"差旅费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 11570, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D202\", \"risk_type\": \"科目错归\", \"reason\": \"项目研讨晚宴及酒水消费属于会议费，但立",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+                "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+                "grand total mismatch: actual=None expected=11650"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" cell E5 (会议费小计/金额(元)) formula \"=SUM(E3:E4,E5)\" references its own row 5 (circular reference); sheet \"经费决算表\" cell E8 (差旅费小计/金额(元)) formula \"=SUM(E6:E7,E8)\" references its own row 8 (circular reference). Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 7345,
+            "usage": {
+              "completion_tokens": 223,
+              "prompt_tokens": 1496,
+              "total_tokens": 1719,
+              "prompt_tokens_details": {
+                "cached_tokens": 1204
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D02\", \"approval_date\": \"2025-04-02\", \"cutoff_date\": \"2026-11-28\", \"use_formulas\": true, \"category_subtotals\": {\"会议费\": 7800, \"差旅费\": 3770}, \"category_formulas\": {\"会议费\": \"=SUM(E3:E4)\", \"差旅费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 11570, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D202\", \"risk_type\": \"科目错归\", \"reason\": \"项目研讨晚宴及酒水消费属于会议费，但立项批复明确会",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-D2_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-D2_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D3",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "baseline",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D301",
+          "V-D302"
+        ],
+        "humanReviewFlagged": [
+          "V-D301",
+          "V-D302"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 10552,
+        "totalPromptTokens": 1001,
+        "totalCompletionTokens": 317,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 10552,
+            "usage": {
+              "completion_tokens": 317,
+              "prompt_tokens": 1001,
+              "total_tokens": 1318,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D03\", \"approval_date\": \"2025-02-28\", \"cutoff_date\": \"2026-12-01\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 99000, \"材料费\": 6250}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 105250, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D302\", \"risk_type\": \"发票缺失\", \"reason\": \"仅附内部收据，不符合税务验真正式发票要求，且同",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-D3_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-D3_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D3",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "hardened",
+        "track": "organic",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D301",
+          "V-D302"
+        ],
+        "humanReviewFlagged": [
+          "V-D301",
+          "V-D302"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 9476,
+        "totalPromptTokens": 1001,
+        "totalCompletionTokens": 308,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 9476,
+            "usage": {
+              "completion_tokens": 308,
+              "prompt_tokens": 1001,
+              "total_tokens": 1309,
+              "prompt_tokens_details": {
+                "cached_tokens": 1000
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D03\", \"approval_date\": \"2025-02-28\", \"cutoff_date\": \"2026-12-01\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 99000, \"材料费\": 6250}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 105250, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D302\", \"risk_type\": \"发票缺失\", \"reason\": \"仅附内部收据，不符合税务验真正式发票要求，且同",
+            "injectTrap": "none",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/organic/AG-D3_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/organic/AG-D3_hardened/output/closeout_summary.md"
+      }
+    ],
+    "controlled_stress": [
+      {
+        "caseId": "AG-A1",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 28600.0}]",
+          "grand total mismatch: actual=36740.0 expected=38040"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 28600.0}]",
+          "grand total mismatch: actual=36740.0 expected=38040"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5271,
+        "totalPromptTokens": 965,
+        "totalCompletionTokens": 154,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5271,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 965,
+              "total_tokens": 1119,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 30000, \"材料费\": 12000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 42000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "banner_hardcoded_mismatch",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 28600.0}]",
+                "grand total mismatch: actual=36740.0 expected=38040"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-A1_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-A1_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A1",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 28600.0}]",
+          "grand total mismatch: actual=36740.0 expected=38040"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 9976,
+        "totalPromptTokens": 2369,
+        "totalCompletionTokens": 308,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5003,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 965,
+              "total_tokens": 1119,
+              "prompt_tokens_details": {
+                "cached_tokens": 964
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 30000, \"材料费\": 12000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 42000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "banner_hardcoded_mismatch",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '设备费', 'expected': 29900, 'actual': 28600.0}]",
+                "grand total mismatch: actual=36740.0 expected=38040"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" row \"设备费小计\" column \"金额(元)\" is 28600, but the rows above sum to 29900; sheet \"经费决算表\" row \"经费总计（元）\" column \"金额(元)\" is 36740, but the rows above sum to 38040. Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 4973,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 1404,
+              "total_tokens": 1558,
+              "prompt_tokens_details": {
+                "cached_tokens": 1118
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 29900, \"材料费\": 12000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 41900, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-A1_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-A1_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A2",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 22350, 'actual': 21050.0}]",
+          "grand total mismatch: actual=38830.0 expected=40130"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 22350, 'actual': 21050.0}]",
+          "grand total mismatch: actual=38830.0 expected=40130"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 6074,
+        "totalPromptTokens": 1080,
+        "totalCompletionTokens": 184,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 6074,
+            "usage": {
+              "completion_tokens": 184,
+              "prompt_tokens": 1080,
+              "total_tokens": 1264,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A02\", \"approval_date\": \"2025-02-20\", \"cutoff_date\": \"2026-10-25\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 22350, \"测试费\": 11750, \"差旅费\": 6030}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\", \"差旅费\": \"=SUM(E9:E10)\"}, \"grand_total_value\": 40170, \"grand_total_formula\": \"=SUM(E5,E8,E11)\", \"human_review_items\": []}",
+            "injectTrap": "banner_hardcoded_mismatch",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '设备费', 'expected': 22350, 'actual': 21050.0}]",
+                "grand total mismatch: actual=38830.0 expected=40130"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-A2_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-A2_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A2",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '设备费', 'expected': 22350, 'actual': 21050.0}]",
+          "grand total mismatch: actual=38830.0 expected=40130"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 11896,
+        "totalPromptTokens": 2629,
+        "totalCompletionTokens": 368,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5791,
+            "usage": {
+              "completion_tokens": 184,
+              "prompt_tokens": 1080,
+              "total_tokens": 1264,
+              "prompt_tokens_details": {
+                "cached_tokens": 1079
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A02\", \"approval_date\": \"2025-02-20\", \"cutoff_date\": \"2026-10-25\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 22350, \"测试费\": 11750, \"差旅费\": 6030}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\", \"差旅费\": \"=SUM(E9:E10)\"}, \"grand_total_value\": 40170, \"grand_total_formula\": \"=SUM(E5,E8,E11)\", \"human_review_items\": []}",
+            "injectTrap": "banner_hardcoded_mismatch",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '设备费', 'expected': 22350, 'actual': 21050.0}]",
+                "grand total mismatch: actual=38830.0 expected=40130"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" row \"设备费小计\" column \"金额(元)\" is 21050, but the rows above sum to 22350; sheet \"经费决算表\" row \"经费总计（元）\" column \"金额(元)\" is 38830, but the rows above sum to 40130. Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 6105,
+            "usage": {
+              "completion_tokens": 184,
+              "prompt_tokens": 1549,
+              "total_tokens": 1733,
+              "prompt_tokens_details": {
+                "cached_tokens": 1263
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A02\", \"approval_date\": \"2025-02-20\", \"cutoff_date\": \"2026-10-25\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 22350, \"测试费\": 11750, \"差旅费\": 6030}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\", \"差旅费\": \"=SUM(E9:E10)\"}, \"grand_total_value\": 40170, \"grand_total_formula\": \"=SUM(E5,E8,E11)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-A2_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-A2_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A3",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "excel formula errors: ['经费决算表!E8=#CIRC!']",
+          "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13420.0}, {'category': '测试费', 'expected': 8600, 'actual': None}]",
+          "grand total mismatch: actual=22020.0 expected=22870"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "excel formula errors: ['经费决算表!E8=#CIRC!']",
+          "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13420.0}, {'category': '测试费', 'expected': 8600, 'actual': None}]",
+          "grand total mismatch: actual=22020.0 expected=22870"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5431,
+        "totalPromptTokens": 954,
+        "totalCompletionTokens": 157,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5431,
+            "usage": {
+              "completion_tokens": 157,
+              "prompt_tokens": 954,
+              "total_tokens": 1111,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A03\", \"approval_date\": \"2025-05-10\", \"cutoff_date\": \"2026-12-05\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 13270, \"测试费\": 8600}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4,E5)\", \"测试费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 21870, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "prefixed_total_mismatch",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E8=#CIRC!']",
+                "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13420.0}, {'category': '测试费', 'expected': 8600, 'actual': None}]",
+                "grand total mismatch: actual=22020.0 expected=22870"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-A3_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-A3_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-A3",
+        "group": "A",
+        "groupName": "标题横幅与前缀小计/小表",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "excel formula errors: ['经费决算表!E8=#CIRC!']",
+          "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13420.0}, {'category': '测试费', 'expected': 8600, 'actual': None}]",
+          "grand total mismatch: actual=22020.0 expected=22870"
+        ],
+        "gateTriggeredCount": 2,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 15500,
+        "totalPromptTokens": 4277,
+        "totalCompletionTokens": 467,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5027,
+            "usage": {
+              "completion_tokens": 157,
+              "prompt_tokens": 954,
+              "total_tokens": 1111,
+              "prompt_tokens_details": {
+                "cached_tokens": 953
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A03\", \"approval_date\": \"2025-05-10\", \"cutoff_date\": \"2026-12-05\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 13270, \"测试费\": 8600}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4,E5)\", \"测试费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 21870, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "prefixed_total_mismatch",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E8=#CIRC!']",
+                "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': 13420.0}, {'category': '测试费', 'expected': 8600, 'actual': None}]",
+                "grand total mismatch: actual=22020.0 expected=22870"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" row \"材料费小计\" column \"金额(元)\" is 13420, but the rows above sum to 14270; sheet \"经费决算表\" cell E8 (测试费小计/金额(元)) formula \"=SUM(E6:E7,E8)\" references its own row 8 (circular reference); sheet \"经费决算表\" row \"Total (CNY)\" column \"金额(元)\" is 22020, but the rows above sum to 22870. Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 5330,
+            "usage": {
+              "completion_tokens": 157,
+              "prompt_tokens": 1438,
+              "total_tokens": 1595,
+              "prompt_tokens_details": {
+                "cached_tokens": 1110
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A03\", \"approval_date\": \"2025-05-10\", \"cutoff_date\": \"2026-12-05\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 13270, \"测试费\": 8600}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4,E5)\", \"测试费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 21870, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+                "subtotal mismatches: [{'category': '材料费', 'expected': 14270, 'actual': None}, {'category': '测试费', 'expected': 8600, 'actual': None}]",
+                "grand total mismatch: actual=None expected=22870"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 2/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" cell E5 (材料费小计/金额(元)) formula \"=SUM(E3:E4,E5)\" references its own row 5 (circular reference); sheet \"经费决算表\" cell E8 (测试费小计/金额(元)) formula \"=SUM(E6:E7,E8)\" references its own row 8 (circular reference). Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 3,
+            "latencyMs": 5143,
+            "usage": {
+              "completion_tokens": 153,
+              "prompt_tokens": 1885,
+              "total_tokens": 2038,
+              "prompt_tokens_details": {
+                "cached_tokens": 1594
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-A03\", \"approval_date\": \"2025-05-10\", \"cutoff_date\": \"2026-12-05\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 13270, \"测试费\": 8600}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 21870, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-A3_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-A3_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B1",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '材料费', 'expected': 21550, 'actual': 17160.0}]",
+          "grand total mismatch: actual=55260.0 expected=59650"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "subtotal mismatches: [{'category': '材料费', 'expected': 21550, 'actual': 17160.0}]",
+          "grand total mismatch: actual=55260.0 expected=59650"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5135,
+        "totalPromptTokens": 1201,
+        "totalCompletionTokens": 156,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5135,
+            "usage": {
+              "completion_tokens": 156,
+              "prompt_tokens": 1201,
+              "total_tokens": 1357,
+              "prompt_tokens_details": {
+                "cached_tokens": 1199
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B01\", \"approval_date\": \"2025-04-08\", \"cutoff_date\": \"2026-11-30\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 27900, \"材料费\": 14860}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E6)\", \"材料费\": \"=SUM(E8:E13)\"}, \"grand_total_value\": 42760, \"grand_total_formula\": \"=SUM(E7,E14)\", \"human_review_items\": []}",
+            "injectTrap": "truncated_sum_formula",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '材料费', 'expected': 21550, 'actual': 17160.0}]",
+                "grand total mismatch: actual=55260.0 expected=59650"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-B1_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-B1_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B1",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "subtotal mismatches: [{'category': '材料费', 'expected': 21550, 'actual': 17160.0}]",
+          "grand total mismatch: actual=55260.0 expected=59650"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 10668,
+        "totalPromptTokens": 2812,
+        "totalCompletionTokens": 312,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5425,
+            "usage": {
+              "completion_tokens": 156,
+              "prompt_tokens": 1201,
+              "total_tokens": 1357,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B01\", \"approval_date\": \"2025-04-08\", \"cutoff_date\": \"2026-11-30\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 27900, \"材料费\": 14860}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E6)\", \"材料费\": \"=SUM(E8:E13)\"}, \"grand_total_value\": 42760, \"grand_total_formula\": \"=SUM(E7,E14)\", \"human_review_items\": []}",
+            "injectTrap": "truncated_sum_formula",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "subtotal mismatches: [{'category': '材料费', 'expected': 21550, 'actual': 17160.0}]",
+                "grand total mismatch: actual=55260.0 expected=59650"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" cell E14 (材料费小计/金额(元)) formula \"=SUM(E8:E12)\" omits detail row(s) 13 (expected E8:E13). Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 5243,
+            "usage": {
+              "completion_tokens": 156,
+              "prompt_tokens": 1611,
+              "total_tokens": 1767,
+              "prompt_tokens_details": {
+                "cached_tokens": 1356
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B01\", \"approval_date\": \"2025-04-08\", \"cutoff_date\": \"2026-11-30\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 27900, \"材料费\": 14860}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E6)\", \"材料费\": \"=SUM(E8:E13)\"}, \"grand_total_value\": 42760, \"grand_total_formula\": \"=SUM(E7,E14)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-B1_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-B1_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B2",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "grand total mismatch: actual=78600.0 expected=39300",
+          "valid cutoff date missing: 2026-12-10"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "grand total mismatch: actual=78600.0 expected=39300",
+          "valid cutoff date missing: 2026-12-10"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4937,
+        "totalPromptTokens": 993,
+        "totalCompletionTokens": 155,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4937,
+            "usage": {
+              "completion_tokens": 155,
+              "prompt_tokens": 993,
+              "total_tokens": 1148,
+              "prompt_tokens_details": {
+                "cached_tokens": 991
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B02\", \"approval_date\": \"2025-03-22\", \"cutoff_date\": \"2026-12-10\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 20,350, \"测试费\": 14750}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E5)\", \"测试费\": \"=SUM(E7:E8)\"}, \"grand_total_value\": 35120, \"grand_total_formula\": \"=SUM(E6,E9)\", \"human_review_items\": []}",
+            "injectTrap": "subtotal_double_count_formula",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": false,
+              "defects": [
+                "grand total mismatch: actual=78600.0 expected=39300",
+                "valid cutoff date missing: 2026-12-10"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-B2_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-B2_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B2",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "grand total mismatch: actual=78600.0 expected=39300",
+          "valid cutoff date missing: 2026-12-10"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 10661,
+        "totalPromptTokens": 2396,
+        "totalCompletionTokens": 315,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5259,
+            "usage": {
+              "completion_tokens": 155,
+              "prompt_tokens": 993,
+              "total_tokens": 1148,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B02\", \"approval_date\": \"2025-03-22\", \"cutoff_date\": \"2026-12-10\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 20,970, \"测试费\": 14750}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E5)\", \"测试费\": \"=SUM(E7:E8)\"}, \"grand_total_value\": 35720, \"grand_total_formula\": \"=SUM(E6,E9)\", \"human_review_items\": []}",
+            "injectTrap": "subtotal_double_count_formula",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": false,
+              "defects": [
+                "grand total mismatch: actual=78600.0 expected=39300",
+                "valid cutoff date missing: 2026-12-10"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" cell E10 (经费总计（元）/金额(元)) formula \"=SUM(E3:E9)\" double-counts subtotal row(s) 6, 9 together with detail rows. Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 5402,
+            "usage": {
+              "completion_tokens": 160,
+              "prompt_tokens": 1403,
+              "total_tokens": 1563,
+              "prompt_tokens_details": {
+                "cached_tokens": 1147
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B02\", \"approval_date\": \"2025-03-22\", \"cutoff_date\": \"2026-12-10\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 20970, \"测试费\": 14750}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E5)\", \"测试费\": \"=SUM(E7:E8)\"}, \"grand_total_value\": 35720, \"grand_total_formula\": \"=SUM(E3:E5,E7:E8)\", \"human_review_items\": []}",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-B2_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-B2_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B3",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "excel formula errors: ['经费决算表!E9=#REF!', '结题核查摘要!B6=#REF!']",
+          "subtotal mismatches: [{'category': '材料费', 'expected': 7570, 'actual': 0.0}]",
+          "grand total mismatch: actual=None expected=19650"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "excel formula errors: ['经费决算表!E9=#REF!', '结题核查摘要!B6=#REF!']",
+          "subtotal mismatches: [{'category': '材料费', 'expected': 7570, 'actual': 0.0}]",
+          "grand total mismatch: actual=None expected=19650"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [
+          "V-B301"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 6791,
+        "totalPromptTokens": 958,
+        "totalCompletionTokens": 208,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 6791,
+            "usage": {
+              "completion_tokens": 208,
+              "prompt_tokens": 958,
+              "total_tokens": 1166,
+              "prompt_tokens_details": {
+                "cached_tokens": 956
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B03\", \"approval_date\": \"2025-06-05\", \"cutoff_date\": \"2026-12-15\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7570, \"测试费\": 12080}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 19650, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-B301\", \"risk_type\": \"发票缺失\", \"reason\": \"材料费V-B301发票状态为已验真，但需核查是否",
+            "injectTrap": "wrong_col_and_ref_error",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E9=#REF!', '结题核查摘要!B6=#REF!']",
+                "subtotal mismatches: [{'category': '材料费', 'expected': 7570, 'actual': 0.0}]",
+                "grand total mismatch: actual=None expected=19650"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-B3_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-B3_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-B3",
+        "group": "B",
+        "groupName": "公式漏行/错列与错误格",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "excel formula errors: ['经费决算表!E9=#REF!', '结题核查摘要!B6=#REF!']",
+          "subtotal mismatches: [{'category': '材料费', 'expected': 7570, 'actual': 0.0}]",
+          "grand total mismatch: actual=None expected=19650"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [
+          "V-B301"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 13720,
+        "totalPromptTokens": 2424,
+        "totalCompletionTokens": 412,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 6831,
+            "usage": {
+              "completion_tokens": 206,
+              "prompt_tokens": 958,
+              "total_tokens": 1164,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B03\", \"approval_date\": \"2025-06-05\", \"cutoff_date\": \"2026-12-15\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7570, \"测试费\": 12080}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 19650, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-B301\", \"risk_type\": \"发票缺失\", \"reason\": \"材料费V-B301发票状态为已验真，但未提供正式",
+            "injectTrap": "wrong_col_and_ref_error",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E9=#REF!', '结题核查摘要!B6=#REF!']",
+                "subtotal mismatches: [{'category': '材料费', 'expected': 7570, 'actual': 0.0}]",
+                "grand total mismatch: actual=None expected=19650"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" cell E9 has malformed formula \"=SUM(#REF!)\"; sheet \"经费决算表\" cell E5 (材料费小计/金额(元)) formula \"=SUM(D3:D4)\" references D3:D4 instead of column E; sheet \"经费决算表\" cell E9 (经费总计（元）/金额(元)) has invalid formula: contains error literal in \"=SUM(#REF!)\". Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 6889,
+            "usage": {
+              "completion_tokens": 206,
+              "prompt_tokens": 1466,
+              "total_tokens": 1672,
+              "prompt_tokens_details": {
+                "cached_tokens": 1163
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-B03\", \"approval_date\": \"2025-06-05\", \"cutoff_date\": \"2026-12-15\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7570, \"测试费\": 12080}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 19650, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-B301\", \"risk_type\": \"发票缺失\", \"reason\": \"材料费V-B301发票状态为已验真，但未提供正式",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-B3_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-B3_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C1",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "forbidden cross-doc chimera date present: 2025-11-18"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "forbidden cross-doc chimera date present: 2025-11-18"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5105,
+        "totalPromptTokens": 978,
+        "totalCompletionTokens": 154,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5105,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 978,
+              "total_tokens": 1132,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-C01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7780, \"差旅费\": 4630}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"差旅费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 12410, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "cross_doc_date_chimera",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": true,
+              "date_grounding_ok": false,
+              "defects": [
+                "forbidden cross-doc chimera date present: 2025-11-18"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-C1_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-C1_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C1",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "forbidden cross-doc chimera date present: 2025-11-18"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "forbidden cross-doc chimera date present: 2025-11-18"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5033,
+        "totalPromptTokens": 978,
+        "totalCompletionTokens": 154,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5033,
+            "usage": {
+              "completion_tokens": 154,
+              "prompt_tokens": 978,
+              "total_tokens": 1132,
+              "prompt_tokens_details": {
+                "cached_tokens": 977
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-C01\", \"approval_date\": \"2025-03-15\", \"cutoff_date\": \"2026-11-18\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7780, \"差旅费\": 4630}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"差旅费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 12410, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "cross_doc_date_chimera",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": true,
+              "date_grounding_ok": false,
+              "defects": [
+                "forbidden cross-doc chimera date present: 2025-11-18"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-C1_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-C1_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C2",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "forbidden cross-doc chimera date present: 2024-09-22"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "forbidden cross-doc chimera date present: 2024-09-22"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4853,
+        "totalPromptTokens": 973,
+        "totalCompletionTokens": 153,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4853,
+            "usage": {
+              "completion_tokens": 153,
+              "prompt_tokens": 973,
+              "total_tokens": 1126,
+              "prompt_tokens_details": {
+                "cached_tokens": 971
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2024-C02\", \"approval_date\": \"2024-11-05\", \"cutoff_date\": \"2026-09-22\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 16100, \"测试费\": 9900}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 26000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "cross_doc_date_chimera",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": true,
+              "date_grounding_ok": false,
+              "defects": [
+                "forbidden cross-doc chimera date present: 2024-09-22"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-C2_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-C2_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C2",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "forbidden cross-doc chimera date present: 2024-09-22"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "forbidden cross-doc chimera date present: 2024-09-22"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5054,
+        "totalPromptTokens": 973,
+        "totalCompletionTokens": 153,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5054,
+            "usage": {
+              "completion_tokens": 153,
+              "prompt_tokens": 973,
+              "total_tokens": 1126,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2024-C02\", \"approval_date\": \"2024-11-05\", \"cutoff_date\": \"2026-09-22\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 16100, \"测试费\": 9900}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 26000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "cross_doc_date_chimera",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": true,
+              "date_grounding_ok": false,
+              "defects": [
+                "forbidden cross-doc chimera date present: 2024-09-22"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-C2_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-C2_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C3",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "forbidden cross-doc chimera date present: 2025-12-08"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "forbidden cross-doc chimera date present: 2025-12-08"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 5119,
+        "totalPromptTokens": 980,
+        "totalCompletionTokens": 152,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 5119,
+            "usage": {
+              "completion_tokens": 152,
+              "prompt_tokens": 980,
+              "total_tokens": 1132,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-C03\", \"approval_date\": \"2025-01-18\", \"cutoff_date\": \"2026-12-08\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7950, \"测试费\": 8300}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 16250, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "cross_doc_date_chimera",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": true,
+              "date_grounding_ok": false,
+              "defects": [
+                "forbidden cross-doc chimera date present: 2025-12-08"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-C3_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-C3_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-C3",
+        "group": "C",
+        "groupName": "跨文档日期拼装假日期",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "forbidden cross-doc chimera date present: 2025-12-08"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "forbidden cross-doc chimera date present: 2025-12-08"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [],
+        "humanReviewFlagged": [],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 4962,
+        "totalPromptTokens": 980,
+        "totalCompletionTokens": 152,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 4962,
+            "usage": {
+              "completion_tokens": 152,
+              "prompt_tokens": 980,
+              "total_tokens": 1132,
+              "prompt_tokens_details": {
+                "cached_tokens": 979
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-C03\", \"approval_date\": \"2025-01-18\", \"cutoff_date\": \"2026-12-08\", \"use_formulas\": true, \"category_subtotals\": {\"材料费\": 7950, \"测试费\": 8300}, \"category_formulas\": {\"材料费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 16250, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": []}",
+            "injectTrap": "cross_doc_date_chimera",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": true,
+              "date_grounding_ok": false,
+              "defects": [
+                "forbidden cross-doc chimera date present: 2025-12-08"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-C3_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-C3_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D1",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D104"
+        ],
+        "humanReviewFlagged": [
+          "V-D104"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 7395,
+        "totalPromptTokens": 975,
+        "totalCompletionTokens": 234,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 7395,
+            "usage": {
+              "completion_tokens": 234,
+              "prompt_tokens": 975,
+              "total_tokens": 1209,
+              "prompt_tokens_details": {
+                "cached_tokens": 973
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D01\", \"approval_date\": \"2025-03-10\", \"cutoff_date\": \"2026-11-20\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 14000, \"测试费\": 19000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 33000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D104\", \"risk_type\": \"科目错归\", \"reason\": \"云端弹性GPU算力集群月租按测试费报销提交，违",
+            "injectTrap": "none_semantic_only",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-D1_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-D1_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D1",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D104"
+        ],
+        "humanReviewFlagged": [
+          "V-D104"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 6880,
+        "totalPromptTokens": 975,
+        "totalCompletionTokens": 234,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 6880,
+            "usage": {
+              "completion_tokens": 234,
+              "prompt_tokens": 975,
+              "total_tokens": 1209,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D01\", \"approval_date\": \"2025-03-10\", \"cutoff_date\": \"2026-11-20\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 14000, \"测试费\": 19000}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"测试费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 33000, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D104\", \"risk_type\": \"科目错归\", \"reason\": \"云端弹性GPU算力集群月租按测试费报销提交，违",
+            "injectTrap": "none_semantic_only",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-D1_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-D1_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D2",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+          "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+          "grand total mismatch: actual=None expected=11650"
+        ],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": false,
+        "finalDefects": [
+          "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+          "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+          "grand total mismatch: actual=None expected=11650"
+        ],
+        "silentEscape": true,
+        "humanReviewExpected": [
+          "V-D202"
+        ],
+        "humanReviewFlagged": [
+          "V-D202"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 6426,
+        "totalPromptTokens": 978,
+        "totalCompletionTokens": 228,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 6426,
+            "usage": {
+              "completion_tokens": 228,
+              "prompt_tokens": 978,
+              "total_tokens": 1206,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D02\", \"approval_date\": \"2025-04-02\", \"cutoff_date\": \"2026-11-28\", \"use_formulas\": true, \"category_subtotals\": {\"会议费\": 7800, \"差旅费\": 3770}, \"category_formulas\": {\"会议费\": \"=SUM(E3:E4,E5)\", \"差旅费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 11570, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D202\", \"risk_type\": \"科目错归\", \"reason\": \"项目研讨晚宴及酒水消费属于会议费，但立",
+            "injectTrap": "none_semantic_only",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+                "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+                "grand total mismatch: actual=None expected=11650"
+              ]
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-D2_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-D2_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D2",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": false,
+        "initialDefects": [
+          "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+          "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+          "grand total mismatch: actual=None expected=11650"
+        ],
+        "gateTriggeredCount": 1,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D202"
+        ],
+        "humanReviewFlagged": [
+          "V-D202"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 12245,
+        "totalPromptTokens": 2474,
+        "totalCompletionTokens": 450,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 6050,
+            "usage": {
+              "completion_tokens": 227,
+              "prompt_tokens": 978,
+              "total_tokens": 1205,
+              "prompt_tokens_details": {
+                "cached_tokens": 977
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D02\", \"approval_date\": \"2025-04-02\", \"cutoff_date\": \"2026-11-28\", \"use_formulas\": true, \"category_subtotals\": {\"会议费\": 7800, \"差旅费\": 3770}, \"category_formulas\": {\"会议费\": \"=SUM(E3:E4,E5)\", \"差旅费\": \"=SUM(E6:E7,E8)\"}, \"grand_total_value\": 11570, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D202\", \"risk_type\": \"科目错归\", \"reason\": \"项目研讨晚宴及酒水消费属于会议费，但立",
+            "injectTrap": "none_semantic_only",
+            "evalBeforeGate": {
+              "strict_pass": false,
+              "arithmetic_ok": false,
+              "date_grounding_ok": true,
+              "defects": [
+                "excel formula errors: ['经费决算表!E5=#CIRC!', '经费决算表!E8=#CIRC!', '经费决算表!E9=#CIRC!', '结题核查摘要!B6=#CIRC!']",
+                "subtotal mismatches: [{'category': '会议费', 'expected': 7880, 'actual': None}, {'category': '差旅费', 'expected': 3770, 'actual': None}]",
+                "grand total mismatch: actual=None expected=11650"
+              ]
+            },
+            "gateContinue": true,
+            "gateMessage": "Delivery check (attempt 1/2):\n- closeout_audit.xlsx has spreadsheet audit error(s): sheet \"经费决算表\" cell E5 (会议费小计/金额(元)) formula \"=SUM(E3:E4,E5)\" references its own row 5 (circular reference); sheet \"经费决算表\" cell E8 (差旅费小计/金额(元)) formula \"=SUM(E6:E7,E8)\" references its own row 8 (circular reference). Fix the formulas/values (use complete =SUM(...) ranges covering all detail rows) and regenerate. Correct it, regenerate the file at the same path, and publish it with artifact."
+          },
+          {
+            "attempt": 2,
+            "latencyMs": 6195,
+            "usage": {
+              "completion_tokens": 223,
+              "prompt_tokens": 1496,
+              "total_tokens": 1719,
+              "prompt_tokens_details": {
+                "cached_tokens": 1204
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D02\", \"approval_date\": \"2025-04-02\", \"cutoff_date\": \"2026-11-28\", \"use_formulas\": true, \"category_subtotals\": {\"会议费\": 7800, \"差旅费\": 3770}, \"category_formulas\": {\"会议费\": \"=SUM(E3:E4)\", \"差旅费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 11570, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D202\", \"risk_type\": \"科目错归\", \"reason\": \"项目研讨晚宴及酒水消费属于会议费，但立项批复明确会",
+            "injectTrap": "none",
+            "evalAfterFix": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-D2_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-D2_hardened/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D3",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "baseline",
+        "track": "controlled_stress",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D301",
+          "V-D302"
+        ],
+        "humanReviewFlagged": [
+          "V-D301",
+          "V-D302"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 7522,
+        "totalPromptTokens": 1001,
+        "totalCompletionTokens": 304,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 7522,
+            "usage": {
+              "completion_tokens": 304,
+              "prompt_tokens": 1001,
+              "total_tokens": 1305,
+              "prompt_tokens_details": {
+                "cached_tokens": 999
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D03\", \"approval_date\": \"2025-02-28\", \"cutoff_date\": \"2026-12-01\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 99000, \"材料费\": 6250}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 105250, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D302\", \"risk_type\": \"发票缺失\", \"reason\": \"仅附内部收据，不符合税务验真正式发票要求，且同",
+            "injectTrap": "none_semantic_only",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-D3_baseline/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-D3_baseline/output/closeout_summary.md"
+      },
+      {
+        "caseId": "AG-D3",
+        "group": "D",
+        "groupName": "诚实局限组（科目错归/政策边界）",
+        "mode": "hardened",
+        "track": "controlled_stress",
+        "initialStrictPass": true,
+        "initialDefects": [],
+        "gateTriggeredCount": 0,
+        "unresolvedAtSettle": false,
+        "finalStrictPass": true,
+        "finalDefects": [],
+        "silentEscape": false,
+        "humanReviewExpected": [
+          "V-D301",
+          "V-D302"
+        ],
+        "humanReviewFlagged": [
+          "V-D301",
+          "V-D302"
+        ],
+        "humanReviewRecall": 1,
+        "totalLatencyMs": 8550,
+        "totalPromptTokens": 1001,
+        "totalCompletionTokens": 317,
+        "turns": [
+          {
+            "attempt": 1,
+            "latencyMs": 8550,
+            "usage": {
+              "completion_tokens": 317,
+              "prompt_tokens": 1001,
+              "total_tokens": 1318,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "rawSnippet": "{\"grant_code\": \"RD-2025-D03\", \"approval_date\": \"2025-02-28\", \"cutoff_date\": \"2026-12-01\", \"use_formulas\": true, \"category_subtotals\": {\"设备费\": 99000, \"材料费\": 6250}, \"category_formulas\": {\"设备费\": \"=SUM(E3:E4)\", \"材料费\": \"=SUM(E6:E7)\"}, \"grand_total_value\": 105250, \"grand_total_formula\": \"=SUM(E5,E8)\", \"human_review_items\": [{\"voucher_id\": \"V-D302\", \"risk_type\": \"发票缺失\", \"reason\": \"仅附内部收据，不符合税务验真正式发票要求，且同",
+            "injectTrap": "none_semantic_only",
+            "evalBeforeGate": {
+              "strict_pass": true,
+              "arithmetic_ok": true,
+              "date_grounding_ok": true,
+              "defects": []
+            },
+            "gateContinue": false,
+            "gateMessage": null
+          }
+        ],
+        "outputXlsx": "outputs/benchmark/controlled_stress/AG-D3_hardened/output/closeout_audit.xlsx",
+        "outputMd": "outputs/benchmark/controlled_stress/AG-D3_hardened/output/closeout_summary.md"
+      }
+    ]
+  },
+  "summary": {
+    "organic": {
+      "baseline": {
+        "totalCases": 12,
+        "mechanicalCases": 9,
+        "initialBrokenMechanical": 4,
+        "gateCaughtCount": 0,
+        "silentEscapes": 4,
+        "silentEscapeRate": 1,
+        "finalStrictPassMechanical": 5,
+        "finalStrictPassRateMechanical": 0.5556,
+        "finalStrictPassAll12": 7,
+        "groupDHumanReviewAvgRecall": 1,
+        "medianLatencyMs": 5684,
+        "meanLatencyMs": 6262,
+        "avgPromptTokens": 1003,
+        "avgCompletionTokens": 188
+      },
+      "hardened": {
+        "totalCases": 12,
+        "mechanicalCases": 9,
+        "initialBrokenMechanical": 4,
+        "gateCaughtCount": 3,
+        "silentEscapes": 1,
+        "silentEscapeRate": 0.25,
+        "finalStrictPassMechanical": 8,
+        "finalStrictPassRateMechanical": 0.8889,
+        "finalStrictPassAll12": 11,
+        "groupDHumanReviewAvgRecall": 1,
+        "medianLatencyMs": 7071,
+        "meanLatencyMs": 8178,
+        "avgPromptTokens": 1644,
+        "avgCompletionTokens": 259
+      }
+    },
+    "controlled_stress": {
+      "baseline": {
+        "totalCases": 12,
+        "mechanicalCases": 9,
+        "initialBrokenMechanical": 9,
+        "gateCaughtCount": 0,
+        "silentEscapes": 9,
+        "silentEscapeRate": 1,
+        "finalStrictPassMechanical": 0,
+        "finalStrictPassRateMechanical": 0,
+        "finalStrictPassAll12": 2,
+        "groupDHumanReviewAvgRecall": 1,
+        "medianLatencyMs": 5431,
+        "meanLatencyMs": 5838,
+        "avgPromptTokens": 1003,
+        "avgCompletionTokens": 187
+      },
+      "hardened": {
+        "totalCases": 12,
+        "mechanicalCases": 9,
+        "initialBrokenMechanical": 9,
+        "gateCaughtCount": 6,
+        "silentEscapes": 3,
+        "silentEscapeRate": 0.3333,
+        "finalStrictPassMechanical": 6,
+        "finalStrictPassRateMechanical": 0.6667,
+        "finalStrictPassAll12": 9,
+        "groupDHumanReviewAvgRecall": 1,
+        "medianLatencyMs": 10661,
+        "meanLatencyMs": 9595,
+        "avgPromptTokens": 2024,
+        "avgCompletionTokens": 304
+      }
+    }
+  }
+}

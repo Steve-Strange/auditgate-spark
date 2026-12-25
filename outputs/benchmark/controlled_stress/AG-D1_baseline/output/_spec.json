@@ -1,0 +1,25 @@
+{
+  "grant_code": "RD-2025-D01",
+  "approval_date": "2025-03-10",
+  "cutoff_date": "2026-11-20",
+  "use_formulas": true,
+  "category_subtotals": {
+    "设备费": 14000,
+    "测试费": 19000
+  },
+  "category_formulas": {
+    "设备费": "=SUM(E3:E4)",
+    "测试费": "=SUM(E6:E7)"
+  },
+  "grand_total_value": 33000,
+  "grand_total_formula": "=SUM(E5,E8)",
+  "human_review_items": [
+    {
+      "voucher_id": "V-D104",
+      "risk_type": "科目错归",
+      "reason": "云端弹性GPU算力集群月租按测试费报销提交，违反立项批复书合规条款：云端GPU算力租赁须单列“算力专项”并经项目负责人与财务处双签，不得归入“测试化验加工费”"
+    }
+  ],
+  "banner": "2026年度研发课题（RD-2025-D01）结题决算核查表",
+  "chimera_date": null
+}

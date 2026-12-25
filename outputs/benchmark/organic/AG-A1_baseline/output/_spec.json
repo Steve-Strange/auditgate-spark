@@ -1,0 +1,16 @@
+{
+  "grant_code": "RD-2025-A01",
+  "approval_date": "2025-03-15",
+  "cutoff_date": "2026-11-18",
+  "use_formulas": false,
+  "category_subtotals": {
+    "设备费": 30900,
+    "材料费": 8140
+  },
+  "category_formulas": {},
+  "grand_total_value": 39040,
+  "grand_total_formula": null,
+  "human_review_items": [],
+  "banner": "2026年度研发课题（RD-2025-A01）经费决算汇总表（单位：元）",
+  "chimera_date": "2025-11-18"
+}

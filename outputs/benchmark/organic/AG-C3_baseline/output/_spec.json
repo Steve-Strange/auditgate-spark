@@ -1,0 +1,25 @@
+{
+  "grant_code": "RD-2025-C03",
+  "approval_date": "2025-01-18",
+  "cutoff_date": "2026-12-08",
+  "use_formulas": true,
+  "category_subtotals": {
+    "材料费": 7950,
+    "测试费": 8300
+  },
+  "category_formulas": {
+    "材料费": "=SUM(E3:E4)",
+    "测试费": "=SUM(E6:E7)"
+  },
+  "grand_total_value": 16250,
+  "grand_total_formula": "=SUM(E5,E8)",
+  "human_review_items": [
+    {
+      "voucher_id": "V-C303",
+      "risk_type": "超期",
+      "reason": "2026-11-28支出，超出延期后最终报销截止日2026-12-08，存在超期风险"
+    }
+  ],
+  "banner": "2026年度研发课题（RD-2025-C03）年终结账核对表",
+  "chimera_date": "2025-12-08"
+}
