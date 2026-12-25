@@ -3,6 +3,7 @@
 **HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge**  
 **Tracks**: Make a Harness failure recoverable (`让一次 Harness 失败可恢复`) + Office files you can check (`可核对的办公交付`)
 
+- **Official Hugging Face Submission Discussion**: https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/discussions/41
 - **Interactive Audit Desk (GitHub Pages)**: https://steve-strange.github.io/auditgate-spark/
 - **Pre-Run Acceptance Protocol**: [PROTOCOL.md](PROTOCOL.md)
 - **Full Illustrated Walkthrough**: [WALKTHROUGH.md](WALKTHROUGH.md)
